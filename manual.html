@@ -627,8 +627,9 @@
         <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
       </tr>
 
-      <!-- R5 — spicy extensions (cols 1-4) + chord-tweak cluster (cols 10-16).
-           2026-05-13 reorg: voicing±, octave±, hold-mode moved up from R6. -->
+      <!-- R5 — spicy extensions + chord-tweak cluster + voicing-mode toggle.
+           Right-edge C16 hosts a binary toggle, completing the C16
+           "toggles column" with R1/R2/R3/R6/R7. -->
       <tr>
         <th class="rowlabel">R5</th>
         <td class="ext-spicy" title="flat 9 (bit 0)">♭9</td>
@@ -643,20 +644,14 @@
         <td class="master reset-pair" title="octave − (chord octave; recomputes the held chord)">octave<span class="op">−</span></td>
         <td class="master reset-pair" title="octave + (chord octave)">octave<span class="op">+</span></td>
         <td class="empty"></td>
-        <td class="master toggle" title="hold_mode strict ↔ latch">hold mode</td>
+        <td class="vmode toggle" title="voicing_mode Octave ↔ Split">voicing mode</td>
       </tr>
 
-      <!-- R6 — modes & cycles only (post-2026-05-13 reorg). -->
+      <!-- R6 — modes & cycles + key-mode toggle on right edge. -->
       <tr>
         <th class="rowlabel">R6</th>
-        <td class="empty"></td>
-        <td class="empty"></td>
-        <td class="empty"></td>
-        <td class="empty"></td>
-        <td class="empty"></td>
-        <td class="empty"></td>
-        <td class="vmode toggle" title="voicing_mode Octave ↔ Split">voicing mode</td>
-        <td class="master toggle" title="key_mode 0/1 (diatonic snap on/off)">key mode</td>
+        <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+        <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
         <td class="empty"></td>
         <td class="master reset-pair" title="play_style cycle − (Simple/Advanced/Free); pair-held with C11 = reset to Simple">play style<span class="op">−</span></td>
         <td class="master reset-pair" title="play_style cycle +; pair-held with C10 = reset">play style<span class="op">+</span></td>
@@ -664,16 +659,17 @@
         <td class="master reset-pair" title="perf_mode − (off/strum/strum_2oct/slop/arp/arp_2oct/harp/pattern)">perf mode<span class="op">−</span></td>
         <td class="master reset-pair" title="perf_mode + (8 entries; max=7)">perf mode<span class="op">+</span></td>
         <td class="empty"></td>
-        <td class="empty"></td>
+        <td class="master toggle" title="key_mode 0/1 (diatonic snap on/off)">key mode</td>
       </tr>
 
-      <!-- R7 — empty (voicing_mode_toggle moved to R6 C7 in 2026-05-13 reorg). -->
+      <!-- R7 — hold-mode toggle (right edge), otherwise empty. -->
       <tr>
         <th class="rowlabel">R7</th>
         <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
         <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
         <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
-        <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+        <td class="empty"></td><td class="empty"></td><td class="empty"></td>
+        <td class="master toggle" title="hold_mode strict ↔ latch">hold mode</td>
       </tr>
 
       <!-- R8 — root row. cell offset = col - 4 semitones. C-anchor at col 4.
@@ -720,10 +716,11 @@
     <li><strong>R1 (top):</strong> spicy chord qualities (C1–C4) plus the drum cluster — beat division (C7/C8), beats volume (C10/C11), drum pattern (C13/C14), and beats run on/off (C16).</li>
     <li><strong>R2:</strong> normal chord qualities (C1–C4) plus the arp cluster — arp rate (C10/C11), arp mode (C13/C14), arp on/off (C16).</li>
     <li><strong>R3:</strong> bass cluster — bass dial (C10/C11), bass voice picker (C13/C14), bass on/off (C16).</li>
-    <li><strong>R5:</strong> spicy extensions (C1–C4) plus the chord-tweak cluster — voicing± (C10/C11; pair-held resets the dial, or sets the split point in Split mode), octave± (C13/C14; pair-held resets), and hold-mode toggle (C16, strict ↔ latch).</li>
-    <li><strong>R6:</strong> modes &amp; cycles — voicing-mode toggle (C7, Octave ↔ Split), key-mode toggle (C8, snap on/off), play-style cycle ± (C10/C11; pair-held resets to Simple), and perf-mode ± (C13/C14; pair-held resets to off).</li>
     <li><strong>R4:</strong> normal extensions (C1–C4).</li>
-    <li><strong>R7:</strong> empty (reserved).</li>
+    <li><strong>R5:</strong> spicy extensions (C1–C4) plus the chord-tweak cluster — voicing± (C10/C11; pair-held resets the dial, or sets the split point in Split mode), octave± (C13/C14; pair-held resets), and the voicing-mode toggle (C16, Octave ↔ Split).</li>
+    <li><strong>R6:</strong> modes &amp; cycles — play-style cycle ± (C10/C11; pair-held resets to Simple), perf-mode ± (C13/C14; pair-held resets to off), and the key-mode toggle (C16, snap on/off).</li>
+    <li><strong>R7:</strong> hold-mode toggle on C16 (strict ↔ latch); rest of the row reserved.</li>
+    <li><strong>Right-edge column (C16) is the toggles column:</strong> R1 beats run · R2 arp on/off · R3 bass on/off · R5 voicing mode · R6 key mode · R7 hold mode.</li>
     <li><strong>R8 (bottom):</strong> chromatic root row. Every cell is a root pad; <code>offset = col − 4</code> semitones added to the current key root. C4 is the anchor (offset 0). C1–C3 are left-anchor cells — they sound A, A♯, B in the octave <em>below</em> the C anchor (so the relative minor sits within reach). C16 (offset +12) is one octave above the anchor. Brightness shows scale membership when Key Mode is on.</li>
   </ul>
 
