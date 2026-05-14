@@ -1,0 +1,10 @@
+{
+  "project_name": "crocus",
+  "project_url": "https://github.com/seajaysec/crocus",
+  "project_branch": "main",
+  "author": "Chris Farrell (@seajaysec)",
+  "description": "Chord-matrix instrument for norns + 128 grid. Pick a root, chord type, extension; turn the voicing dial; play. v2 ships polyphonic root pads with active-root promotion, dual voicing engines (voice-leading or Orchid published table), four bass modes, six performance modes (incl. 11-pattern chord-tone walker), modal scales, eight dedicated screens, and Quick-Key Select. Inspired by Telepathic Instruments Orchid hardware (clean-room reimplementation).",
+  "discussion_url": "TBD - thread on llllllll.co will be opened post-hardware-sign-off (REL-05)",
+  "image_url": "https://raw.githubusercontent.com/seajaysec/crocus/main/grid-closeup.png",
+  "tags": ["instrument", "grid", "chord", "synth"]
+}
