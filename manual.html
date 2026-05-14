@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>crocus v2 · manual</title>
+<style>
+  :root {
+    --bg:        #0d0e12;
+    --bg-2:      #16181f;
+    --panel:     #1d212a;
+    --ink:       #ece9dc;
+    --ink-2:     #c8c5b8;
+    --muted:     #8e8d85;
+    --rule:      #2a2d36;
+    --link:      #93c5fd;
+    --accent:    #34d399;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font: 16px/1.65 -apple-system, "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 56px 28px 120px; }
+  header { margin-bottom: 48px; }
+  h1 {
+    margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.02em;
+  }
+  h1 .dot { color: var(--accent); }
+  .sub {
+    color: var(--muted); font-size: 14px; margin-top: 6px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .pitch {
+    margin-top: 20px;
+    font-size: 17px; line-height: 1.65; color: var(--ink-2);
+  }
+  .pitch strong { color: var(--ink); }
+  section { margin-top: 56px; scroll-margin-top: 24px; }
+  section > h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--muted);
+    font-weight: 700;
+    margin: 0 0 20px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 12px;
+  }
+  section > h2 .num {
+    display: inline-block;
+    width: 28px;
+    color: var(--ink); font-family: ui-monospace, monospace; font-weight: 700;
+  }
+  section > h3 {
+    font-size: 18px; font-weight: 700;
+    color: var(--ink);
+    margin: 28px 0 8px;
+  }
+  section > h4 {
+    font-size: 14px; font-weight: 700;
+    color: var(--ink); margin: 20px 0 6px;
+    font-family: ui-monospace, monospace;
+    letter-spacing: 0.02em;
+  }
+  section p { color: var(--ink-2); }
+  section p strong { color: var(--ink); }
+  section ul, section ol { color: var(--ink-2); padding-left: 22px; }
+  section li { margin: 5px 0; }
+  kbd, .kbd {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    background: var(--panel); border: 1px solid var(--rule);
+    padding: 2px 7px; border-radius: 4px; font-size: 13px; color: var(--ink);
+  }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    background: var(--bg-2); padding: 1px 5px; border-radius: 3px;
+    font-size: 13px; color: var(--ink);
+  }
+  table {
+    width: 100%; border-collapse: collapse;
+    margin: 14px 0; font-size: 14px;
+  }
+  th, td {
+    text-align: left; padding: 9px 12px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-2); vertical-align: top;
+  }
+  th { color: var(--ink); font-weight: 700; background: var(--bg-2); }
+  td code { font-size: 12px; }
+  .note {
+    border-left: 3px solid var(--accent);
+    background: var(--bg-2);
+    padding: 12px 16px;
+    margin: 16px 0;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .note strong { color: var(--ink); }
+  .warn {
+    border-left: 3px solid #f59e0b;
+    background: var(--bg-2);
+    padding: 12px 16px;
+    margin: 16px 0;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .warn strong { color: var(--ink); }
+  .toc {
+    margin-top: 24px;
+    background: var(--bg-2);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 18px 22px;
+  }
+  .toc h4 {
+    margin: 0 0 10px;
+    font: 600 12px/1 ui-monospace, monospace;
+    text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted);
+  }
+  .toc ol { margin: 0; padding-left: 22px; color: var(--ink-2); }
+  .toc ol li { margin: 4px 0; }
+  .toc a { color: var(--link); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  footer {
+    margin-top: 80px; padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    color: var(--muted); font-size: 12px; text-align: center;
+    font-family: ui-monospace, monospace;
+  }
+
+  /* ── grid map table ─────────────────────────────────── */
+  .grid-wrap { overflow-x: auto; margin: 18px -4px 8px; }
+  .gridmap {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 760px;
+    table-layout: fixed;
+    margin: 0;
+  }
+  .gridmap th, .gridmap td {
+    border: 1px solid var(--rule);
+    padding: 0;
+    height: 52px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 11px;
+    line-height: 1.15;
+    color: var(--ink);
+    background: var(--panel);
+    overflow: hidden;
+  }
+  .gridmap thead th {
+    background: var(--bg-2);
+    color: var(--muted);
+    font-weight: 700;
+    height: 22px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+  .gridmap th.rowlabel {
+    background: var(--bg-2);
+    color: var(--ink);
+    font-weight: 700;
+    width: 38px;
+    font-size: 12px;
+  }
+  .gridmap td.empty {
+    background: var(--bg);
+    color: #3a3d46;
+    font-size: 14px;
+  }
+  .gridmap td.empty::before { content: "·"; }
+  .gridmap td .op {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    margin-top: 3px;
+    color: var(--ink);
+  }
+  .gridmap td .tag {
+    display: block;
+    font-size: 8px;
+    color: var(--muted);
+    margin-top: 3px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .gridmap td.cycle::after  { content: "cycle";  display: block; font-size: 8px; color: var(--muted); margin-top: 2px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .gridmap td.toggle::after { content: "toggle"; display: block; font-size: 8px; color: var(--muted); margin-top: 2px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .gridmap td.reset-pair { box-shadow: inset 0 -3px 0 #f59e0b55; }
+  .gridmap td.chord-norm { background: #2a2418; color: #f6d97a; font-size: 14px; font-weight: 700; }
+  .gridmap td.chord-spicy{ background: #3b2a14; color: #ffb874; font-size: 13px; font-weight: 700; }
+  .gridmap td.ext-norm   { background: #1f2a23; color: #9cdcb4; font-size: 14px; font-weight: 700; }
+  .gridmap td.ext-spicy  { background: #2a1c2e; color: #d8a5e8; font-size: 13px; font-weight: 700; }
+  .gridmap td.beats      { background: #2a1818; color: #f4a3a3; }
+  .gridmap td.arp        { background: #1c2418; color: #b9d9a0; }
+  .gridmap td.bass       { background: #1a1f2c; color: #93b4ec; }
+  .gridmap td.master     { background: #1d1d24; color: #d9d3c2; }
+  .gridmap td.vmode      { background: #1d1d24; color: #d9d3c2; }
+  .gridmap td.root       { background: #16221d; color: #cbeadd; }
+  .gridmap td.root.anchor{ background: #1f3a30; color: #ffffff; font-weight: 700; box-shadow: inset 0 0 0 2px #34d399; }
+  .gridmap td.root .pc {
+    display: block; font-size: 13px; font-weight: 700; line-height: 1;
+  }
+  .gridmap td.root .off {
+    display: block; font-size: 9px; color: var(--muted); margin-top: 3px;
+  }
+  .gridmap td.root.anchor .off { color: var(--accent); }
+  .legend {
+    margin: 14px 0 6px;
+    display: flex; flex-wrap: wrap; gap: 8px 14px;
+    font-size: 12px; color: var(--ink-2);
+    font-family: ui-monospace, monospace;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend .sw {
+    display: inline-block; width: 12px; height: 12px;
+    border: 1px solid var(--rule); border-radius: 2px;
+  }
+  .legend .sw.chord-norm { background: #2a2418; }
+  .legend .sw.chord-spicy{ background: #3b2a14; }
+  .legend .sw.ext-norm   { background: #1f2a23; }
+  .legend .sw.ext-spicy  { background: #2a1c2e; }
+  .legend .sw.beats      { background: #2a1818; }
+  .legend .sw.arp        { background: #1c2418; }
+  .legend .sw.bass       { background: #1a1f2c; }
+  .legend .sw.master     { background: #1d1d24; }
+  .legend .sw.root       { background: #16221d; }
+  .legend .sw.anchor     { background: #1f3a30; border-color: #34d399; }
+  .legend .sw.reset      { background: var(--panel); box-shadow: inset 0 -3px 0 #f59e0b55; }
+
+  /* ── Minilab 3 schematic ──────────────────────────── */
+  .minilab {
+    background: #14161c;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 20px 0 8px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    color: var(--ink);
+    font-size: 11px;
+  }
+  .ml-row {
+    display: flex; gap: 6px; margin-bottom: 10px; align-items: stretch;
+    flex-wrap: nowrap;
+  }
+  .ml-row.center { justify-content: space-between; }
+  .ml-row:last-child { margin-bottom: 0; }
+  .ml-cell {
+    flex: 1; min-width: 0;
+    border-radius: 6px;
+    padding: 7px 6px;
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    line-height: 1.2;
+  }
+  .ml-cell .ml-name { display: block; font-weight: 700; font-size: 10px; color: var(--ink); }
+  .ml-cell .ml-cc   { display: block; font-size: 9px; color: var(--muted); margin-top: 2px; }
+  .ml-cell .ml-tgt  { display: block; font-size: 11px; color: var(--accent); margin-top: 4px; font-weight: 700; }
+  .ml-cell.ml-strip { flex: 0 0 28px; padding: 7px 2px; writing-mode: vertical-lr; transform: rotate(180deg); }
+  .ml-cell.ml-strip .ml-name { font-size: 10px; }
+  .ml-cell.ml-strip .ml-tgt  { font-size: 10px; margin-top: 2px; }
+  .ml-cell.ml-fader { background: #1a1f2c; }
+  .ml-cell.ml-fader .ml-tgt { color: #93b4ec; }
+  .ml-cell.ml-fader.ext-norm   { background: #1f2a23; }
+  .ml-cell.ml-fader.ext-norm .ml-tgt { color: #9cdcb4; }
+  .ml-cell.ml-fader.ext-spicy  { background: #2a1c2e; }
+  .ml-cell.ml-fader.ext-spicy .ml-tgt { color: #d8a5e8; }
+  .ml-cell.ml-encoder { background: #1d1d24; }
+  .ml-cell.ml-encoder .ml-tgt { color: #d9d3c2; }
+  .ml-cell.ml-encoder.unmapped {
+    background: var(--bg-2); opacity: 0.55;
+  }
+  .ml-cell.ml-encoder.unmapped .ml-tgt { color: var(--muted); font-weight: 400; }
+  .ml-cell.ml-pad { background: #2a2418; color: #f6d97a; }
+  .ml-cell.ml-pad .ml-tgt { color: #f6d97a; }
+  .ml-cell.ml-pad.spicy { background: #3b2a14; color: #ffb874; }
+  .ml-cell.ml-pad.spicy .ml-tgt { color: #ffb874; }
+  .ml-cell.ml-mainenc { background: #1f3a30; border-color: #34d399; }
+  .ml-cell.ml-mainenc .ml-tgt { color: #cbeadd; }
+  .ml-cell.ml-button { background: #16221d; color: #cbeadd; }
+  .ml-cell.ml-button .ml-tgt { color: #93b4ec; }
+  .ml-cell.ml-button.tba { background: var(--bg-2); opacity: 0.55; }
+  .ml-cell.ml-button.tba .ml-tgt { color: var(--muted); font-weight: 400; }
+  .ml-cell.ml-keyboard {
+    background: #0d0e12; padding: 14px 10px;
+    color: var(--ink-2); font-style: italic;
+    border-style: dashed;
+  }
+  .ml-cell.ml-keyboard .ml-tgt { color: var(--accent); margin-top: 4px; font-style: normal; }
+  .ml-spacer { flex: 0 0 8px; }
+  .ml-group {
+    display: flex; gap: 6px; flex: 1;
+  }
+  .ml-group.shrink { flex: 0 0 auto; }
+
+  /* ── Orchid mirror / diverge callouts (2026-05-13) ─────────────── */
+  .mirrors, .diverges {
+    margin: 14px 0;
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    border: 1px solid var(--rule);
+    background: var(--bg-2);
+  }
+  .mirrors  { border-left: 3px solid #34d399; }
+  .diverges { border-left: 3px solid #f59e0b; }
+  .mirrors  strong, .diverges strong { color: var(--ink); }
+  .mirrors::before  { content: "MIRRORS ORCHID  ";  font-family: ui-monospace,monospace; font-size: 10px; letter-spacing: 0.18em; color: #34d399; font-weight: 700; }
+  .diverges::before { content: "DIVERGES FROM ORCHID  "; font-family: ui-monospace,monospace; font-size: 10px; letter-spacing: 0.18em; color: #f59e0b; font-weight: 700; }
+
+  /* ── Norns hardware mockup (3 encoders + 3 keys + OLED) ────────── */
+  .norns {
+    background: #1a1c22;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 22px 28px;
+    margin: 18px 0;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 14px 24px;
+    align-items: center;
+  }
+  .norns .oled {
+    grid-column: 2 / 3; grid-row: 1 / 2;
+    background: #07090c;
+    border: 1px solid #2a2d36;
+    border-radius: 4px;
+    color: #a8e1c9;
+    font: 12px/1.4 ui-monospace, "SF Mono", Menlo, monospace;
+    padding: 12px 14px;
+    min-height: 76px;
+    text-align: left;
+    white-space: pre;
+  }
+  .norns .keys, .norns .encs {
+    display: flex; gap: 18px; justify-content: center;
+  }
+  .norns .keys  { grid-column: 1 / 2; grid-row: 2 / 3; }
+  .norns .encs  { grid-column: 3 / 4; grid-row: 2 / 3; }
+  .norns .key, .norns .enc {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: #2a2d36;
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    font: 700 11px/1 ui-monospace, monospace;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .norns .lab {
+    grid-column: 1 / -1; grid-row: 3 / 4;
+    color: var(--muted); font: 11px/1 ui-monospace, monospace;
+    text-align: center; letter-spacing: 0.06em;
+  }
+
+  /* ── Tiny OLED preview boxes (per-screen mockups) ──────────────── */
+  .screens-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 18px 0;
+  }
+  @media (max-width: 640px) { .screens-grid { grid-template-columns: 1fr; } }
+  .screen-card {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .screen-card h4 {
+    margin: 0 0 8px;
+    font: 700 13px/1 ui-monospace, monospace;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+  .screen-card .oled-preview {
+    background: #07090c;
+    border: 1px solid #2a2d36;
+    border-radius: 3px;
+    color: #a8e1c9;
+    font: 10px/1.3 ui-monospace, "SF Mono", Menlo, monospace;
+    padding: 8px 10px;
+    min-height: 64px;
+    white-space: pre;
+    margin-bottom: 8px;
+  }
+  .screen-card p {
+    margin: 6px 0 0;
+    color: var(--ink-2);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* ── Real Minilab 3 layout adjustments ─────────────────────────── */
+  /* Pads are arranged 2 rows × 4 cols (top row = 25-28, bottom = 21-24) */
+  .ml-pads {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 4px;
+    flex: 1;
+  }
+  .ml-button-strip {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>crocus<span class="dot">.</span></h1>
+  <div class="sub">a chord instrument for monome norns · v2.x</div>
+  <p class="pitch">
+    Welcome to <strong>crocus</strong>. Hold a chord type with one hand,
+    tap a root with the other — a chord plays. Add extensions like ♭9 or
+    M7, pick a voicing, lay in bass and drums, drive an arpeggiator
+    or strum, sync MIDI clock to your gear, and play a whole song from a
+    monome 128 grid and the three encoders + three keys on the norns.
+  </p>
+  <div class="mirrors">
+    crocus is a clean-room reimplementation of the
+    <strong>Telepathic Instruments Orchid</strong> hardware for the
+    monome norns + grid. The chord engine, voicing math, bass logic,
+    performance modes, and modal scales mirror the Orchid spec; the
+    surface that drives them is built around the grid and the optional
+    Arturia Minilab 3 instead of a custom panel. Where we deliberately
+    diverge — Loop Mode, Sound Presets, Secret Chords — the differences
+    are called out inline and summarized at the end.
+  </p>
+
+  <div class="toc">
+    <h4>contents</h4>
+    <ol>
+      <li><a href="#sec-quickstart">Quick start</a></li>
+      <li><a href="#sec-norns">The norns + grid</a></li>
+      <li><a href="#sec-grid">Grid map</a></li>
+      <li><a href="#sec-chords">Playing chords</a></li>
+      <li><a href="#sec-extensions">Chord extensions</a></li>
+      <li><a href="#sec-voicing">Voicing</a></li>
+      <li><a href="#sec-bass">Bass</a></li>
+      <li><a href="#sec-perf">Performance modes</a></li>
+      <li><a href="#sec-key">Scales &amp; Key Mode</a></li>
+      <li><a href="#sec-beats">Beats &amp; tempo</a></li>
+      <li><a href="#sec-fx">FX</a></li>
+      <li><a href="#sec-screens">Screens</a></li>
+      <li><a href="#sec-midi-input">MIDI &amp; Minilab 3</a></li>
+      <li><a href="#sec-quickkey">Quick-Key &amp; Reset gestures</a></li>
+      <li><a href="#sec-mirror-diverge">Mirrors &amp; diverges from Orchid</a></li>
+    </ol>
+  </div>
+</header>
+
+<!-- ── 1. QUICK START ── -->
+<section id="sec-quickstart">
+  <h2><span class="num">1</span>Quick start</h2>
+  <p>The shortest path from "loaded the script" to "playing chords."</p>
+  <ol>
+    <li><strong>Pick a sound.</strong> On the norns, open <kbd>PARAMS</kbd> &gt; <em>crocus</em> &gt; <em>voice</em>. On first load crocus auto-selects something polyphonic; you can browse the list any time.</li>
+    <li><strong>Hold a chord type, tap a root.</strong> On the grid, hold the <em>maj</em> pad (row 2, third from the left) with one finger. With the other hand, tap the <em>C</em> pad on the bottom row — you hear C major. Lift the chord-type pad and the chord stops.</li>
+    <li><strong>Move the chord around.</strong> Keep <em>maj</em> held; tap any other bottom-row cell. You're shifting the root through the chromatic scale.</li>
+    <li><strong>Add an extension.</strong> Still holding <em>maj</em>, tap an extension pad (row 4 or 5). Default behavior adds the new note without retriggering the chord; release the extension to drop it.</li>
+    <li><strong>Latch instead.</strong> Tap the rightmost cell on row 6 — now the chord stays sounding after you release the root. Tap the same root again to stop.</li>
+    <li><strong>Drum + arp.</strong> Top-right corner of the grid (row 1, col 16) starts the drum pattern. Row 2, col 16 turns the arpeggiator on.</li>
+  </ol>
+</section>
+
+<!-- ── 2. NORNS + GRID ── -->
+<section id="sec-norns">
+  <h2><span class="num">2</span>The norns + grid</h2>
+  <p>
+    crocus runs on monome norns. You drive most playing from the
+    <strong>16×8 grid</strong>; you change settings and watch state on the
+    <strong>norns OLED</strong> with its three encoders (E1–E3) and three
+    keys (K1–K3).
+  </p>
+
+  <div class="norns" aria-label="norns front-panel layout">
+    <div class="oled">crocus       Cmaj7 (▽)
+
+       C maj                +0
+
+       ▮▮▯▯▮▯▯▯▮▯▯▯▮▮▯▯ &lt;piano&gt;</div>
+    <div class="keys">
+      <div class="key">K1</div>
+      <div class="key">K2</div>
+      <div class="key">K3</div>
+    </div>
+    <div class="encs">
+      <div class="enc">E1</div>
+      <div class="enc">E2</div>
+      <div class="enc">E3</div>
+    </div>
+    <div class="lab">norns · 128×64 OLED · 3 encoders · 3 keys</div>
+  </div>
+
+  <h3>What the encoders + keys do</h3>
+  <table>
+    <thead><tr><th>Control</th><th>Default</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>E1</kbd></td><td>cycle screen view</td><td>Home → Geek Out → Hint → Perform → Bass → Key → BPM &amp; Beats → Options → wrap.</td></tr>
+      <tr><td><kbd>E2</kbd></td><td>per-screen primary</td><td>e.g. Perform = mode select; Key = quality; Bass = bass mode; Options = scroll cursor.</td></tr>
+      <tr><td><kbd>E3</kbd></td><td>per-screen secondary</td><td>e.g. Perform = mode value; Bass = bass dial; Options = edit selected entry.</td></tr>
+      <tr><td><kbd>K1</kbd></td><td>norns shift (system)</td><td>Hold and turn E1 to change brightness, E2 levels, etc.</td></tr>
+      <tr><td><kbd>K2</kbd></td><td>per-screen toggle</td><td>e.g. Bass = bass on/off; Key = key mode on/off; BPM = beats run on/off; Options = confirm action.</td></tr>
+      <tr><td><kbd>K3</kbd></td><td>per-screen secondary</td><td>e.g. Hint = play preview chord; BPM = cycle time signature (long); Options = K3-long toggles perf-lock on most screens.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="mirrors">
+    Orchid's nine front-panel encoders (Sound, Perform, FX, Key, Bass, Loop,
+    BPM, Options, Volume) all map onto crocus's E1 view-cycle plus per-screen
+    E2/E3. There is no dedicated Sound or Volume encoder — Sound is "pick an
+    nb voice in PARAMS"; Volume is "use the norns master + headphone levels."
+  </div>
+</section>
+
+<!-- ── 3. GRID ── -->
+<section id="sec-grid">
+  <h2><span class="num">3</span>Grid map</h2>
+  <p>
+    16 columns × 8 rows. The map below matches the physical grid as it
+    sits in front of you with the USB cable pointing away: <strong>row 1
+    on top</strong> (drums + spicy chord qualities), <strong>row 8 on the
+    bottom</strong> (root pads). Columns are 1 → 16, left to right.
+  </p>
+  <div class="mirrors">
+    Orchid puts chord-type buttons and the keyboard on a single panel.
+    crocus spreads them across the grid: chord types and extensions on
+    the upper rows, root pads on the bottom row (or any MIDI keyboard
+    plugged into the norns).
+  </div>
+
+  <div class="grid-wrap">
+  <table class="gridmap" aria-label="crocus 8x16 grid map">
+    <thead>
+      <tr>
+        <th class="rowlabel"></th>
+        <th>1</th><th>2</th><th>3</th><th>4</th>
+        <th>5</th><th>6</th><th>7</th><th>8</th>
+        <th>9</th><th>10</th><th>11</th><th>12</th>
+        <th>13</th><th>14</th><th>15</th><th>16</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- R1 — spicy chord types + drum cluster -->
+      <tr>
+        <th class="rowlabel">R1</th>
+        <td class="chord-spicy" title="augmented">aug</td>
+        <td class="chord-spicy" title="minor 7 flat 5">m7♭5</td>
+        <td class="chord-spicy" title="minor sharp 5">m♯5</td>
+        <td class="chord-spicy" title="suspended 2">sus2</td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="beats reset-pair" title="beat_div − (pair-hold C7+C8 to reset)">beat div<span class="op">−</span></td>
+        <td class="beats reset-pair" title="beat_div + (pair-hold C7+C8 to reset)">beat div<span class="op">+</span></td>
+        <td class="empty"></td>
+        <td class="beats reset-pair" title="beats_volume − (pair-hold C10+C11 to reset)">beats vol<span class="op">−</span></td>
+        <td class="beats reset-pair" title="beats_volume + (pair-hold C10+C11 to reset)">beats vol<span class="op">+</span></td>
+        <td class="empty"></td>
+        <td class="beats reset-pair" title="beat_pattern − (pair-hold C13+C14 to reset)">beat patt<span class="op">−</span></td>
+        <td class="beats reset-pair" title="beat_pattern + (pair-hold C13+C14 to reset)">beat patt<span class="op">+</span></td>
+        <td class="empty"></td>
+        <td class="beats toggle" title="beats_running on/off">beats run</td>
+      </tr>
+
+      <!-- R2 — normal chord types + arp cluster -->
+      <tr>
+        <th class="rowlabel">R2</th>
+        <td class="chord-norm" title="diminished">dim</td>
+        <td class="chord-norm" title="minor">min</td>
+        <td class="chord-norm" title="major">maj</td>
+        <td class="chord-norm" title="suspended 4">sus4</td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="arp reset-pair" title="arp_rate − (pair-hold C10+C11 to reset)">arp rate<span class="op">−</span></td>
+        <td class="arp reset-pair" title="arp_rate + (pair-hold C10+C11 to reset)">arp rate<span class="op">+</span></td>
+        <td class="empty"></td>
+        <td class="arp reset-pair" title="arp_mode − (Up/Down/Up-Down/Random)">arp mode<span class="op">−</span></td>
+        <td class="arp reset-pair" title="arp_mode + (Up/Down/Up-Down/Random)">arp mode<span class="op">+</span></td>
+        <td class="empty"></td>
+        <td class="arp toggle" title="arp on/off">arp on</td>
+      </tr>
+
+      <!-- R3 — bass cluster -->
+      <tr>
+        <th class="rowlabel">R3</th>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="bass reset-pair" title="bass_dial − (pair-hold C10+C11 ≥1s = reset bass_dial; ≥2s = RESET ALL PARAMS)">bass dial<span class="op">−</span></td>
+        <td class="bass reset-pair" title="bass_dial + (pair-hold C10+C11 ≥1s = reset bass_dial; ≥2s = RESET ALL PARAMS)">bass dial<span class="op">+</span></td>
+        <td class="empty"></td>
+        <td class="bass reset-pair" title="bass_voice − (pair-hold = pick share-with-chord)">bass voice<span class="op">−</span></td>
+        <td class="bass reset-pair" title="bass_voice + (pair-hold = pick share-with-chord)">bass voice<span class="op">+</span></td>
+        <td class="empty"></td>
+        <td class="bass toggle" title="bass_enabled on/off">bass on</td>
+      </tr>
+
+      <!-- R4 — normal extensions -->
+      <tr>
+        <th class="rowlabel">R4</th>
+        <td class="ext-norm" title="minor 7th">m7</td>
+        <td class="ext-norm" title="major 7th">M7</td>
+        <td class="ext-norm" title="9th">9</td>
+        <td class="ext-norm" title="13th">13</td>
+        <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+        <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+        <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+      </tr>
+
+      <!-- R5 — spicy extensions. S2 (2026-05-11): natural 11 dropped, #9 added.
+           Pad N → bit N: bit 0=b9, 1=#9, 2=#11, 3=b13. -->
+      <tr>
+        <th class="rowlabel">R5</th>
+        <td class="ext-spicy" title="flat 9 (bit 0)">♭9</td>
+        <td class="ext-spicy" title="sharp 9 (bit 1) — enables the Hendrix chord (maj+m7+#9 = 7♯9)">♯9</td>
+        <td class="ext-spicy" title="sharp 11 (bit 2)">♯11</td>
+        <td class="ext-spicy" title="flat 13 (bit 3)">♭13</td>
+        <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+        <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+        <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+      </tr>
+
+      <!-- R6 — master row -->
+      <tr>
+        <th class="rowlabel">R6</th>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="empty"></td>
+        <td class="master reset-pair" title="perf_mode − (off/strum/strum_2oct/slop/arp/arp_2oct/harp/pattern — S3 widened to 8)">perf mode<span class="op">−</span></td>
+        <td class="master reset-pair" title="perf_mode + (8 entries; max=7)">perf mode<span class="op">+</span></td>
+        <td class="master cycle" title="play_style cycle: Simple → Advanced → Free (3-tier brightness)">play style</td>
+        <td class="master reset-pair" title="voicing_dial − (pair-hold ≥200ms in Split mode = SET_SPLIT_POINT gesture; in Octave mode = reset voicing_dial)">voicing<span class="op">−</span></td>
+        <td class="master reset-pair" title="voicing_dial + (pair-hold ≥200ms in Split mode = SET_SPLIT_POINT gesture; in Octave mode = reset voicing_dial)">voicing<span class="op">+</span></td>
+        <td class="master toggle" title="key_mode 0/1 (diatonic snap on/off)">key mode</td>
+        <td class="master reset-pair" title="octave − (chord octave; recomputes the held chord under either voicing source)">octave<span class="op">−</span></td>
+        <td class="master reset-pair" title="octave + (chord octave)">octave<span class="op">+</span></td>
+        <td class="master" title="shift (no-op in v2; reserved for v3 Loop+Shift)">shift<span class="tag">v3 stub</span></td>
+        <td class="master toggle" title="hold_mode strict ↔ latch">hold mode</td>
+      </tr>
+
+      <!-- R7 — reserved / voicing-mode toggle -->
+      <tr>
+        <th class="rowlabel">R7</th>
+        <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+        <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+        <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+        <td class="empty"></td><td class="empty"></td>
+        <td class="vmode toggle" title="voicing_mode Octave ↔ Split">voicing mode</td>
+        <td class="empty"></td>
+      </tr>
+
+      <!-- R8 — root row. cell offset = col - 4 semitones. C-anchor at col 4.
+           Left-anchor cells (cols 1-3) drop one octave below the anchor (C1 fix). -->
+      <tr>
+        <th class="rowlabel">R8</th>
+        <td class="root" title="key root − 3 semitones, one octave BELOW anchor (e.g. A2 when key=C, octave=3 — relative-minor anchor)"><span class="pc">A</span><span class="off">−3 ↓oct</span></td>
+        <td class="root" title="key root − 2 semitones, one octave BELOW anchor (e.g. A♯2 when key=C, octave=3)"><span class="pc">A♯</span><span class="off">−2 ↓oct</span></td>
+        <td class="root" title="key root − 1 semitone, one octave BELOW anchor (e.g. B2 when key=C, octave=3)"><span class="pc">B</span><span class="off">−1 ↓oct</span></td>
+        <td class="root anchor" title="key root (anchor — e.g. C when key=C)"><span class="pc">C</span><span class="off">±0</span></td>
+        <td class="root" title="key root + 1"><span class="pc">C♯</span><span class="off">+1</span></td>
+        <td class="root" title="key root + 2"><span class="pc">D</span><span class="off">+2</span></td>
+        <td class="root" title="key root + 3"><span class="pc">D♯</span><span class="off">+3</span></td>
+        <td class="root" title="key root + 4"><span class="pc">E</span><span class="off">+4</span></td>
+        <td class="root" title="key root + 5"><span class="pc">F</span><span class="off">+5</span></td>
+        <td class="root" title="key root + 6"><span class="pc">F♯</span><span class="off">+6</span></td>
+        <td class="root" title="key root + 7"><span class="pc">G</span><span class="off">+7</span></td>
+        <td class="root" title="key root + 8"><span class="pc">G♯</span><span class="off">+8</span></td>
+        <td class="root" title="key root + 9"><span class="pc">A</span><span class="off">+9</span></td>
+        <td class="root" title="key root + 10"><span class="pc">A♯</span><span class="off">+10</span></td>
+        <td class="root" title="key root + 11"><span class="pc">B</span><span class="off">+11</span></td>
+        <td class="root" title="key root + 12 (octave up)"><span class="pc">C</span><span class="off">+12</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="legend">
+    <span><span class="sw chord-norm"></span>normal chord type</span>
+    <span><span class="sw chord-spicy"></span>spicy chord type</span>
+    <span><span class="sw ext-norm"></span>normal extension</span>
+    <span><span class="sw ext-spicy"></span>spicy extension</span>
+    <span><span class="sw beats"></span>drum / beats</span>
+    <span><span class="sw arp"></span>arp</span>
+    <span><span class="sw bass"></span>bass</span>
+    <span><span class="sw master"></span>master row</span>
+    <span><span class="sw root"></span>root pad</span>
+    <span><span class="sw anchor"></span>key-root anchor</span>
+    <span><span class="sw reset"></span>pair-hold reset</span>
+  </div>
+
+  <h3>How the rows behave</h3>
+  <ul>
+    <li><strong>R1 (top):</strong> spicy chord qualities (C1–C4) plus the drum cluster — beat division (C7/C8), beats volume (C10/C11), drum pattern (C13/C14), and beats run on/off (C16).</li>
+    <li><strong>R2:</strong> normal chord qualities (C1–C4) plus the arp cluster — arp rate (C10/C11), arp mode (C13/C14), arp on/off (C16).</li>
+    <li><strong>R3:</strong> bass cluster — bass dial (C10/C11), bass voice picker (C13/C14), bass on/off (C16).</li>
+    <li><strong>R4:</strong> normal extensions (C1–C4).</li>
+    <li><strong>R5:</strong> spicy extensions (C1–C4).</li>
+    <li><strong>R6:</strong> master row — perf mode ± (C7/C8), play-style cycle (C9), voicing dial ± (C10/C11), key-mode toggle (C12), octave ± (C13/C14), v3 shift stub (C15), hold-mode toggle (C16).</li>
+    <li><strong>R7:</strong> almost entirely empty (reserved for v3); only C15 is live, hosting the <code>voicing_mode</code> Octave ↔ Split toggle.</li>
+    <li><strong>R8 (bottom):</strong> chromatic root row. Every cell is a root pad; <code>offset = col − 4</code> semitones added to the current key root. C4 is the anchor (offset 0). C1–C3 are <strong>left-anchor cells</strong> — they sound A, A♯, B in the octave <em>below</em> the C anchor (C1 fix; per spec the relative-minor anchor sits below). C16 (offset +12) is one octave above the anchor. Brightness shows scale membership when <code>key_mode = 1</code>.</li>
+  </ul>
+
+  <h3>Pair-hold gestures</h3>
+  <p>
+    Every cell marked with the orange underline is a <strong>± pair</strong>: holding
+    both cells of the pair simultaneously for ~1 second resets that one parameter to
+    its <code>param_spec</code> default. Two pairs have additional special behavior:
+  </p>
+  <ul>
+    <li><strong>R3 C10 + R3 C11 (bass dial ±)</strong> held for ≥ 2 seconds fires <em>Reset-to-defaults</em> for every crocus param — the global escape hatch from a drifted session.</li>
+    <li><strong>R6 C10 + R6 C11 (voicing ±)</strong> held for ≥ 200 ms while <code>voicing_mode = Split</code> enters <strong>SET_SPLIT_MODE</strong>; the next R8 root-pad press writes that pad's column to <code>voicing_split_index</code>. In Octave mode the same gesture simply resets <code>voicing_dial</code>.</li>
+  </ul>
+  <p>
+    The bass-voice ± pair (R3 C13 + R3 C14) is also pair-hold-aware, but its
+    pair-hold short-cuts to the "share with chord voice" nb-voice picker entry
+    instead of a numeric reset.
+  </p>
+</section>
+
+<!-- ── 4. PLAYING CHORDS ── -->
+<section id="sec-chords">
+  <h2><span class="num">4</span>Playing chords</h2>
+
+  <h3>Hold Mode: <em>Strict</em> vs <em>Latch</em></h3>
+  <p>This is the single most important behavioral toggle.</p>
+  <ul>
+    <li><strong>Strict</strong> (default): hold the chord-type pad while you tap a root — chord plays. Lift the chord-type pad → chord stops. This is the "play live with two hands" mode.</li>
+    <li><strong>Latch</strong>: tap the chord-type pad and a root — chord stays sounding. Tap the same root again to stop it. Lets you set a chord and walk away.</li>
+  </ul>
+  <p>Toggle with row 6, column 16 (the rightmost cell on the master row), or via <kbd>PARAMS</kbd>.</p>
+
+  <h3>Holding multiple roots (Strict only)</h3>
+  <p>
+    Hold two roots at once. The most recently pressed one is the
+    <em>active root</em> — that's what sounds. Release it; the previous
+    root is promoted and its chord resumes. Lets you "stack" chord changes
+    in time without ever having a silent gap.
+  </p>
+
+  <h3>Play Style: <em>Simple</em>, <em>Advanced</em>, <em>Free</em></h3>
+  <table>
+    <thead><tr><th>Style</th><th>Behavior</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Simple</strong> (default)</td><td>Chord type must be held when the root is pressed. Cleanest live-play feel.</td></tr>
+      <tr><td><strong>Advanced</strong></td><td>Either order works. Root-first arms the trigger; the next chord-type press fires it.</td></tr>
+      <tr><td><strong>Free</strong></td><td>Root pads play single notes — no chord, no bass. Useful for melody.</td></tr>
+    </tbody>
+  </table>
+  <div class="mirrors">
+    All three play styles match Orchid spec §11. Simple and Advanced
+    differ only in whether the press order matters; Free is the
+    "single-note keyboard" mode.
+  </div>
+</section>
+
+<!-- ── 5. EXTENSIONS ── -->
+<section id="sec-extensions">
+  <h2><span class="num">5</span>Chord types &amp; extensions</h2>
+
+  <h3>Eight chord types</h3>
+  <p>Two rows of four pads on the upper-left of the grid:</p>
+  <table>
+    <thead><tr><th>Row</th><th>Pads (left → right)</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><strong>R1 — spicy</strong></td><td><code>aug</code> · <code>m7♭5</code> · <code>m♯5</code> · <code>sus2</code></td><td>Less common qualities — spread out for color choices.</td></tr>
+      <tr><td><strong>R2 — normal</strong></td><td><code>dim</code> · <code>min</code> · <code>maj</code> · <code>sus4</code></td><td>Bread and butter.</td></tr>
+    </tbody>
+  </table>
+  <div class="mirrors">
+    R2 mirrors Orchid's four core chord-type buttons (Dim/Min/Maj/Sus).
+  </div>
+  <div class="diverges">
+    Orchid's <strong>Secret Chords</strong> (held two-pad combinations
+    that yield aug, half-dim, ♭6, etc.) are not implemented. Instead the
+    four most musically useful "secret" qualities are first-class pads
+    on R1. Trade-off: the two-button gesture is gone; the sounds are
+    one tap away. (Two Secret-Chords sounds — Maj+Dim+6 = C♭6 and
+    Min+Sus = Cm-add4 — are not currently reachable.)
+  </div>
+
+  <h3>Eight extensions in two banks</h3>
+  <table>
+    <thead><tr><th>Row</th><th>Bits 0..3 (left → right)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>R4 — normal</strong></td><td><code>m7</code> · <code>M7</code> · <code>9</code> · <code>13</code></td></tr>
+      <tr><td><strong>R5 — spicy</strong></td><td><code>♭9</code> · <code>♯9</code> · <code>♯11</code> · <code>♭13</code></td></tr>
+    </tbody>
+  </table>
+  <p>Hold any combination — they stack. Examples: <code>maj + m7 + 9</code> = C9, <code>maj + m7 + ♯9</code> = C7♯9 (the Hendrix chord), <code>min + m7 + 9 + ♭13</code> = Cm9♭13.</p>
+
+  <div class="diverges">
+    Orchid's spicy bank includes natural 11; crocus replaced it with ♯9
+    so the dominant-sharp-9 ("Hendrix") voicing is reachable. The
+    natural 11 was duplicating the ♯9 pitch class an octave up and
+    offered no new sound; ♯9 is the iconic alteration most often asked
+    for in altered-dominant work.
+  </div>
+
+  <h3>Add Note vs Play Chord</h3>
+  <p>How the script reacts when you add an extension <em>while a chord is already sounding</em>:</p>
+  <ul>
+    <li><strong>Add Note</strong> (default): plays the new extension's single note over the chord without retriggering. Releasing the extension drops just that note.</li>
+    <li><strong>Play Chord</strong>: full re-trigger of the chord with the new extension included. Release retriggers without it.</li>
+  </ul>
+  <p>Set in <kbd>PARAMS</kbd> &gt; Trigger &gt; <em>extension_addition</em> or in the Options screen.</p>
+  <div class="mirrors">Mirrors Orchid spec §6.4 (both modes implemented).</div>
+
+  <div class="note">
+    <strong>Diminished + m7 = true Cdim7.</strong> Holding <em>dim</em>
+    + the m7 extension produces the fully-diminished seventh
+    (<code>[0,3,6,9]</code>, "stacked minor thirds"), not a half-diminished
+    chord — that one's available via the dedicated <code>m7♭5</code> pad.
+    Lets ragtime and classic-tritone-sub voicings actually exist.
+  </div>
+</section>
+
+<!-- ── 6. VOICING ── -->
+<section id="sec-voicing">
+  <h2><span class="num">6</span>Voicing</h2>
+
+  <p>
+    Two dials live next to each other on the Minilab faders 1 &amp; 2 —
+    <strong>Bass Voicing</strong> (Fader 1) sets bass octave; <strong>Chord
+    Voicing</strong> (Fader 2) sets where the chord notes sit. Both are
+    also reachable from the Bass and Home screens on the norns.
+  </p>
+  <div class="mirrors">
+    Fader 1 / Fader 2 mirror Orchid's dual voicing dials (chord voicing
+    + bass voicing). Same gesture, same conceptual layout.
+  </div>
+
+  <h3>Chord voicing — the algorithm</h3>
+  <p>Two algorithms ship; pick in <kbd>Options &gt; voicing_source</kbd>.</p>
+  <ul>
+    <li><strong>Orchid (default)</strong> — 0..60 step dial. Each integer maps to a specific position (Root / 1st inversion / 2nd inversion / spread). Default <code>20</code> = mid-register Root position. Verified note-for-note against Orchid's published Visualizer table.</li>
+    <li><strong>Crocus</strong> — ±4 step dial with chord-aware voice-leading. Smoother for songwriting; less predictable than the Orchid table.</li>
+  </ul>
+  <table>
+    <thead><tr><th>Orchid dial</th><th>C Major notes</th><th>Inversion</th></tr></thead>
+    <tbody>
+      <tr><td>8</td><td>C2 E2 G2</td><td>Root</td></tr>
+      <tr><td>13</td><td>E2 G2 C3</td><td>1st</td></tr>
+      <tr><td>17</td><td>G2 C3 E3</td><td>2nd</td></tr>
+      <tr><td>20</td><td>C3 E3 G3</td><td>Root (default)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Bass voicing</h3>
+  <p>
+    The Bass Voicing dial is <code>bass_dial</code> in PARAMS — an
+    <strong>octave offset</strong> for the bass voice (±2 octaves).
+    <code>0</code> places bass one octave below the chord root in the
+    default <em>Chords Only</em> bass mode; +1 lifts it to chord-root
+    octave; -1 drops it another octave. In <em>Unison</em> bass mode it
+    follows the played pad's pitch class instead, with the same ±2 octave
+    range.
+  </p>
+
+  <h3>Octave vs Split mode</h3>
+  <ul>
+    <li><strong>Octave</strong> (default): chord plays at its voiced position no matter which root cell you tap.</li>
+    <li><strong>Split</strong>: root cells beyond a configurable threshold play the chord +12 — like a piano split. Pair-hold the voicing± cells (row 6 cols 10/11) for 200ms in Split mode, then tap a root to set the threshold.</li>
+  </ul>
+</section>
+
+<!-- ── 7. BASS ── -->
+<section id="sec-bass">
+  <h2><span class="num">7</span>Bass</h2>
+  <p>Four bass modes, each with the bass voicing dial as a sub-modifier.</p>
+  <table>
+    <thead><tr><th>Mode</th><th>What plays</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Chords Only</strong> (default)</td><td>Bass plays the chord root, one octave below the chord. Standard accompaniment.</td></tr>
+      <tr><td><strong>Unison</strong></td><td>Bass plays the literal pressed pad, not the snapped chord root. Lets bass disagree with chord when Key Mode nudges roots into scale.</td></tr>
+      <tr><td><strong>Single Notes</strong></td><td>Bass and chord both play normally. Press a root WITHOUT a chord-type held → bass-only note.</td></tr>
+      <tr><td><strong>Solo</strong></td><td>Chord voice muted; bass plays the chord notes solo.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Pick a separate nb voice for bass at <kbd>PARAMS</kbd> &gt; <em>bass voice</em>.
+    Set "share with chord" if you want both through the same engine.
+    Toggle bass on/off with K2 on the Bass screen.
+  </p>
+  <div class="mirrors">All four bass modes match Orchid spec §8.</div>
+</section>
+
+<!-- ── 8. PERF MODES ── -->
+<section id="sec-perf">
+  <h2><span class="num">8</span>Performance modes</h2>
+  <p>Choose <em>how</em> the chord articulates. Eight modes, all reachable from the Perform screen (E2 cycles).</p>
+  <table>
+    <thead><tr><th>Mode</th><th>What you hear</th><th>Param</th></tr></thead>
+    <tbody>
+      <tr><td><strong>off</strong></td><td>Solid block chord.</td><td>—</td></tr>
+      <tr><td><strong>Strum</strong></td><td>Notes cascade low → high.</td><td>strum_speed (5..200 ms)</td></tr>
+      <tr><td><strong>Strum 2 Oct</strong></td><td>Same cascade, doubled across two octaves.</td><td>strum_speed</td></tr>
+      <tr><td><strong>Slop</strong></td><td>Notes spread out with timing jitter — feels human.</td><td>slop_amount (0..1)</td></tr>
+      <tr><td><strong>Arp</strong></td><td>Walks the chord tones at a tempo-locked rate.</td><td>arp_rate, arp_mode (Up / Down / Up-Down / Random)</td></tr>
+      <tr><td><strong>Arp 2 Oct</strong></td><td>Same, walking across two octaves.</td><td>arp_rate, arp_mode</td></tr>
+      <tr><td><strong>Harp</strong></td><td>One-shot four-octave low-to-high sweep on every press.</td><td>strum_speed</td></tr>
+      <tr><td><strong>Pattern</strong></td><td>Runs a chord-tone pattern at tempo (11 patterns).</td><td>pattern_id_perf</td></tr>
+    </tbody>
+  </table>
+  <div class="mirrors">All seven Orchid performance modes are present. Strum 2 Oct and Arp 2 Oct were added to bring the roster to spec.</div>
+
+  <h3>Quantization</h3>
+  <p>
+    <kbd>Options &gt; quantization</kbd> snaps Strum / Slop / Harp per-note timing to a grid:
+    <strong>none</strong>, <strong>1/32</strong>, <strong>1/16</strong>,
+    <strong>1/8</strong>, <strong>1/4</strong>, <strong>1/16t</strong>,
+    <strong>1/8t</strong>. Pattern and Arp are already step-locked, so
+    quantization doesn't apply to them.
+  </p>
+
+  <h3>Perf Lock</h3>
+  <p>K3-long on most screens toggles <em>perf_lock</em>. With it on, changing the perf mode stages for the next press instead of interrupting the current performance.</p>
+</section>
+
+<!-- ── 9. SCALES ── -->
+<section id="sec-key">
+  <h2><span class="num">9</span>Scales &amp; Key Mode</h2>
+
+  <p>
+    crocus understands three orthogonal pieces: a <strong>scale root</strong>
+    (any of 12 pitch classes), a <strong>quality</strong> (Major or Minor),
+    and a <strong>scale type</strong> within that quality. With Key Mode
+    on, off-scale root presses snap to the nearest in-scale pitch.
+  </p>
+
+  <h3>Eleven scales</h3>
+  <table>
+    <thead><tr><th>Quality</th><th>Scale type</th><th>Intervals</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="5"><strong>Major</strong></td><td>Natural</td><td>0 2 4 5 7 9 11</td></tr>
+      <tr><td>Lydian</td><td>0 2 4 6 7 9 11</td></tr>
+      <tr><td>Mixolydian</td><td>0 2 4 5 7 9 10</td></tr>
+      <tr><td>Harmonic Major</td><td>0 2 4 5 7 8 11</td></tr>
+      <tr><td>Pentatonic</td><td>0 2 4 7 9</td></tr>
+      <tr><td rowspan="8"><strong>Minor</strong></td><td>Natural</td><td>0 2 3 5 7 8 10</td></tr>
+      <tr><td>Dorian</td><td>0 2 3 5 7 9 10</td></tr>
+      <tr><td>Phrygian</td><td>0 1 3 5 7 8 10</td></tr>
+      <tr><td>Locrian</td><td>0 1 3 5 6 8 10</td></tr>
+      <tr><td>Harmonic Minor</td><td>0 2 3 5 7 8 11</td></tr>
+      <tr><td>Melodic Minor</td><td>0 2 3 5 7 9 11</td></tr>
+      <tr><td>Pentatonic</td><td>0 3 5 7 10</td></tr>
+      <tr><td>Blues</td><td>0 3 5 6 7 10</td></tr>
+    </tbody>
+  </table>
+  <div class="mirrors">Major Natural, Minor Natural, and the modes (Lydian, Mixolydian, Dorian, Phrygian, Locrian, Harmonic, Melodic) match Orchid's modal-scales extension.</div>
+  <div class="diverges">Major Pentatonic, Minor Pentatonic, and Blues are crocus additions — not in the Orchid spec.</div>
+
+  <h3>Setting the scale</h3>
+  <p>Three places, all equivalent:</p>
+  <ul>
+    <li><kbd>Options</kbd> — scroll to <em>key_mode</em>, <em>key_root</em>, <em>key_quality</em>, <em>scale_mode</em> (entries 4–7). Editing any of the last three auto-enables Key Mode.</li>
+    <li><strong>Quick-Key gesture</strong> — K2-long on Home or Key screen, then tap a root pad (hold the Min chord-type pad to set Minor). Sets root + quality + auto-enables Key Mode.</li>
+    <li><kbd>PARAMS &gt; crocus &gt; Chord</kbd> — same params, integer values; use Options for cleaner labels.</li>
+  </ul>
+</section>
+
+<!-- ── 10. BEATS ── -->
+<section id="sec-beats">
+  <h2><span class="num">10</span>Beats &amp; tempo</h2>
+  <p>Eight drum patterns ship: <em>4-on-floor</em>, <em>rock</em>, <em>half-time</em>, <em>breakbeat</em>, <em>samba</em>, <em>jazz brushes</em>, <em>dembow</em>, <em>kick + crash</em>. Toggle on/off with the rightmost cell on grid row 1, or K2 on the BPM &amp; Beats screen.</p>
+  <p>Set BPM (40–240) on the BPM screen with E2. Tap tempo: K3 on the BPM screen — each tap derives BPM from the rolling-window average interval (4 most recent taps; 0.2..3.0 sec valid). Time signature: K3-long cycles 4/4 → 3/4 → 6/8.</p>
+  <div class="diverges">crocus ships 8 generic patterns instead of Orchid's 12 branded ones (Saint Germain, Trap, Bossanova, etc.). All 8 are 4/4 today; engine supports 3/4 and 6/8 patterns when content lands.</div>
+</section>
+
+<!-- ── 11. FX ── -->
+<section id="sec-fx">
+  <h2><span class="num">11</span>FX</h2>
+  <p>Three send-style effects on the engine output, all in <kbd>PARAMS &gt; crocus &gt; Audio</kbd>:</p>
+  <table>
+    <thead><tr><th>FX</th><th>Range</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Reverb</strong> send</td><td>0..1</td><td>Norns built-in plate. Engine→reverb level; &gt; 0 turns plate on.</td></tr>
+      <tr><td>Reverb decay</td><td>0.5..10 s</td><td>Mid-band rt60.</td></tr>
+      <tr><td><strong>Delay</strong> time</td><td>0.001..2 s</td><td>Softcut tape-style delay length.</td></tr>
+      <tr><td>Delay feedback</td><td>0..0.95</td><td>Echo tail. &gt; 0 engages the engine→softcut send.</td></tr>
+      <tr><td><strong>Comp Mix</strong></td><td>0..1</td><td>Norns built-in compressor wet mix; &gt; 0 turns it on.</td></tr>
+    </tbody>
+  </table>
+  <div class="mirrors">Subset of Orchid spec §14 (Reverb, Delay, Comp).</div>
+  <div class="diverges">No Drum FX submenu — drums and chords share the engine bus, so global FX apply uniformly. Bitcrush, Chorus, Filter Sweep are not implemented; nb voice plugins often offer their own.</div>
+</section>
+
+<!-- ── 12. SCREENS ── -->
+<section id="sec-screens">
+  <h2><span class="num">12</span>Screens</h2>
+  <p>E1 cycles eight views. Each shows what's relevant to the current task and re-purposes E2/E3/K2/K3 accordingly.</p>
+
+  <div class="screens-grid">
+
+    <div class="screen-card">
+      <h4>0 · Home (chord + keyboard)</h4>
+      <div class="oled-preview">C maj                 +0
+
+         Cmaj7
+
+   ▮ ▮ ▯ ▮ ▯ ▯ ▮ ▮ ▯ ▯ ▮ ▯</div>
+      <p>Top-left key indicator, top-right transpose, big chord name, piano showing the chord pitch classes (chord notes bright; bass-note pc half-bright). E2 = chord voicing, E3 = octave, K2-long = Quick-Key.</p>
+    </div>
+
+    <div class="screen-card">
+      <h4>1 · Geek Out</h4>
+      <div class="oled-preview">Cmaj7
+notes  C  E  G  B
+voicing  20  (root)
+ii in C major</div>
+      <p>Chord name + note list + voicing index + scale-degree analysis. Add 3+ extensions to see the JAZZ tag fire.</p>
+    </div>
+
+    <div class="screen-card">
+      <h4>2 · Hint</h4>
+      <div class="oled-preview">page 1 / 4
+&gt; Cmaj   Dmin    Emin
+  Fmaj   Gmaj    Amin
+  Bdim
+  K3 plays selected</div>
+      <p>Four pages of suggestions: diatonic triads, 7ths, substitutions, modal interchange. E2 scrolls; K2 cycles pages; K3 plays the highlighted chord at root position.</p>
+    </div>
+
+    <div class="screen-card">
+      <h4>3 · Perform</h4>
+      <div class="oled-preview">perf  Strum 2 Oct
+speed  30 ms
+quant  1/16
+K3-long: perf lock</div>
+      <p>E2 cycles modes (off → strum → strum_2oct → slop → arp → arp_2oct → harp → pattern); E3 sets the mode's primary value. K2 toggles a per-mode secondary (arp_mode, pattern direction).</p>
+    </div>
+
+    <div class="screen-card">
+      <h4>4 · Bass</h4>
+      <div class="oled-preview">bass  Chords Only
+dial  +0  octaves
+voice  PolyPerc
+K2: bass on/off</div>
+      <p>E2 picks bass mode; E3 sets octave dial. K2 mutes the bass voice.</p>
+    </div>
+
+    <div class="screen-card">
+      <h4>5 · Key</h4>
+      <div class="oled-preview">key  C  major
+mode Lydian
+key mode  ON
+K2-long: Quick-Key</div>
+      <p>E2 cycles scale type within the current quality; E3 transposes ±12. K2 short toggles Key Mode; K2 long enters Quick-Key.</p>
+    </div>
+
+    <div class="screen-card">
+      <h4>6 · BPM &amp; Beats</h4>
+      <div class="oled-preview">bpm  120
+beat  4-on-floor
+beats ON   4/4
+K3: tap   K3-long: time sig</div>
+      <p>E2 sets BPM; E3 cycles drum patterns. K2 toggles beats running; K3 taps tempo; K3-long cycles 4/4 → 3/4 → 6/8.</p>
+    </div>
+
+    <div class="screen-card">
+      <h4>7 · Options</h4>
+      <div class="oled-preview">Options
+&gt; key_mode      ON
+  key_root      C
+  key_quality   Major
+  scale_mode    Pentatonic</div>
+      <p>Scroll list of every behavioral setting. E2 moves cursor; E3 edits the selected value; K2 confirms (only Reset asks).</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 13. MIDI ── -->
+<section id="sec-midi-input">
+  <h2><span class="num">13</span>MIDI &amp; Minilab 3</h2>
+
+  <h3>MIDI input</h3>
+  <p>
+    Plug any MIDI controller into the norns. crocus listens for keyboard
+    notes (root + octave + velocity) and CCs. Configure the device + channel
+    in <kbd>PARAMS &gt; MIDI Input</kbd>. With a velocity-sensitive keyboard
+    you get full dynamic range; the grid sends a constant velocity.
+  </p>
+
+  <h3>MIDI clock + transport out</h3>
+  <p>
+    crocus sends MIDI Clock (24 PPQN) plus Start/Stop (0xFA / 0xFC) when
+    enabled. <kbd>PARAMS &gt; MIDI Output &gt; Clock Out</kbd> defaults to OFF
+    so external gear isn't surprised on first boot. Set the device + flip
+    the toggle to drive an external sequencer in lock-step with crocus's BPM.
+  </p>
+
+  <h3>Minilab 3 layout</h3>
+  <p>
+    crocus has a built-in mapping for the Arturia Minilab 3 — the most
+    common compact controller. Below is an approximate top-down of the
+    physical hardware with each control's target. Faded cells are
+    unmapped — they're free for you to bind via norns
+    <kbd>Settings &gt; MIDI</kbd>.
+  </p>
+  <div class="mirrors">
+    Fader 1 (Bass Voicing) and Fader 2 (Chord Voicing) sit side-by-side
+    just like the two voicing dials on the Orchid front panel.
+  </div>
+  <div class="minilab" aria-label="Arturia Minilab 3 control map for crocus">
+    <!-- Top row: 8 encoders + main encoder -->
+    <div class="ml-row">
+      <div class="ml-cell ml-strip ml-encoder unmapped">
+        <span class="ml-name">Mod strip</span>
+        <span class="ml-cc">CC 1</span>
+        <span class="ml-tgt">free</span>
+      </div>
+      <div class="ml-group">
+        <div class="ml-cell ml-encoder"><span class="ml-name">E1</span><span class="ml-cc">CC 86</span><span class="ml-tgt">arp_rate</span></div>
+        <div class="ml-cell ml-encoder"><span class="ml-name">E2</span><span class="ml-cc">CC 87</span><span class="ml-tgt">slop</span></div>
+        <div class="ml-cell ml-encoder"><span class="ml-name">E3</span><span class="ml-cc">CC 89</span><span class="ml-tgt">perf_mode</span></div>
+        <div class="ml-cell ml-encoder"><span class="ml-name">E4</span><span class="ml-cc">CC 90</span><span class="ml-tgt">strum</span></div>
+      </div>
+      <div class="ml-spacer"></div>
+      <div class="ml-group">
+        <div class="ml-cell ml-encoder unmapped"><span class="ml-name">E5</span><span class="ml-cc">CC 110</span><span class="ml-tgt">free</span></div>
+        <div class="ml-cell ml-encoder unmapped"><span class="ml-name">E6</span><span class="ml-cc">CC 111</span><span class="ml-tgt">free</span></div>
+        <div class="ml-cell ml-encoder unmapped"><span class="ml-name">E7</span><span class="ml-cc">CC 116</span><span class="ml-tgt">free</span></div>
+        <div class="ml-cell ml-encoder unmapped"><span class="ml-name">E8</span><span class="ml-cc">CC 117</span><span class="ml-tgt">free</span></div>
+      </div>
+      <div class="ml-spacer"></div>
+      <div class="ml-cell ml-mainenc" style="flex:0 0 84px;">
+        <span class="ml-name">Main</span><span class="ml-cc">CC 28 / 118</span><span class="ml-tgt">view ±</span>
+      </div>
+    </div>
+
+    <!-- Middle row: pitch strip + 4 faders + 8 pads -->
+    <div class="ml-row">
+      <div class="ml-cell ml-strip ml-encoder">
+        <span class="ml-name">Pitch</span>
+        <span class="ml-cc">wheel</span>
+        <span class="ml-tgt">unmapped</span>
+      </div>
+      <div class="ml-group">
+        <div class="ml-cell ml-fader"><span class="ml-name">F1</span><span class="ml-cc">CC 14</span><span class="ml-tgt">bass voicing</span></div>
+        <div class="ml-cell ml-fader"><span class="ml-name">F2</span><span class="ml-cc">CC 15</span><span class="ml-tgt">chord voicing</span></div>
+        <div class="ml-cell ml-fader ext-norm"><span class="ml-name">F3</span><span class="ml-cc">CC 30</span><span class="ml-tgt">ext normal</span></div>
+        <div class="ml-cell ml-fader ext-spicy"><span class="ml-name">F4</span><span class="ml-cc">CC 31</span><span class="ml-tgt">ext spicy</span></div>
+      </div>
+      <div class="ml-spacer"></div>
+      <div class="ml-group" style="flex-direction: column; gap: 4px;">
+        <div style="display: flex; gap: 4px;">
+          <div class="ml-cell ml-pad"><span class="ml-name">25</span><span class="ml-cc">n40</span><span class="ml-tgt">sus4</span></div>
+          <div class="ml-cell ml-pad spicy"><span class="ml-name">26</span><span class="ml-cc">n41</span><span class="ml-tgt">sus2</span></div>
+          <div class="ml-cell ml-pad spicy"><span class="ml-name">27</span><span class="ml-cc">n42</span><span class="ml-tgt">m7♭5</span></div>
+          <div class="ml-cell ml-pad spicy"><span class="ml-name">28</span><span class="ml-cc">n43</span><span class="ml-tgt">m♯5</span></div>
+        </div>
+        <div style="display: flex; gap: 4px;">
+          <div class="ml-cell ml-pad"><span class="ml-name">21</span><span class="ml-cc">n36</span><span class="ml-tgt">maj</span></div>
+          <div class="ml-cell ml-pad"><span class="ml-name">22</span><span class="ml-cc">n37</span><span class="ml-tgt">min</span></div>
+          <div class="ml-cell ml-pad"><span class="ml-name">23</span><span class="ml-cc">n38</span><span class="ml-tgt">dim</span></div>
+          <div class="ml-cell ml-pad spicy"><span class="ml-name">24</span><span class="ml-cc">n39</span><span class="ml-tgt">aug</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Buttons row: shift / hold / oct / transport -->
+    <div class="ml-row">
+      <div class="ml-cell ml-button unmapped"><span class="ml-name">Shift</span><span class="ml-cc">CC 27</span><span class="ml-tgt">free</span></div>
+      <div class="ml-cell ml-button"><span class="ml-name">Hold</span><span class="ml-cc">CC 64</span><span class="ml-tgt">cycle play_style</span></div>
+      <div class="ml-cell ml-button tba"><span class="ml-name">Oct−</span><span class="ml-cc">keybd shift</span><span class="ml-tgt">implicit</span></div>
+      <div class="ml-cell ml-button tba"><span class="ml-name">Oct+</span><span class="ml-cc">keybd shift</span><span class="ml-tgt">implicit</span></div>
+      <div class="ml-cell ml-button tba"><span class="ml-name">Pad bank</span><span class="ml-cc">A/B</span><span class="ml-tgt">A only</span></div>
+      <div class="ml-cell ml-button tba"><span class="ml-name">Sustain pedal</span><span class="ml-cc">CC 64</span><span class="ml-tgt">unmapped</span></div>
+      <div class="ml-cell ml-button tba"><span class="ml-name">Play</span><span class="ml-cc">user CC</span><span class="ml-tgt">unmapped</span></div>
+      <div class="ml-cell ml-button tba"><span class="ml-name">Stop</span><span class="ml-cc">user CC</span><span class="ml-tgt">unmapped</span></div>
+      <div class="ml-cell ml-button tba"><span class="ml-name">Rec</span><span class="ml-cc">user CC</span><span class="ml-tgt">unmapped</span></div>
+    </div>
+
+    <!-- Keyboard band -->
+    <div class="ml-row">
+      <div class="ml-cell ml-keyboard" style="flex:1;">
+        25-key keyboard (C2..C4 default, shifts via Oct± buttons)
+        <span class="ml-tgt">root note + face-value octave + velocity → chord engine</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">
+    <strong>Reading the schematic:</strong> labels show <em>physical control name → MIDI CC# (or note range) → crocus target</em>. "Unmapped" = the CC arrives but crocus drops it; you can bind those CCs externally via norns <code>Settings &gt; MIDI</code> without conflict. Two faders changed from the original ChordLab defaults: F3 was octave (now driven by face-value MIDI keyboard) and F4 was slop (moved to E2). F3 + F4 now drive the extension banks with curated 8-stop sweeps — see "Extension faders" below.
+  </p>
+
+  <h3>Device + channel</h3>
+  <ul>
+    <li><strong>MIDI In Device</strong>: norns vport 1..16. Pick the vport whose name matches your controller. Hot-plug is fine — vports are stable across reconnects.</li>
+    <li><strong>MIDI In Channel</strong>: <code>omni</code> by default. Set to 1..16 to filter.</li>
+    <li><strong>Pad Channel</strong>: default 10 (Arturia Minilab 3 factory). Pads use a separate channel from the keyboard; routing decisions check this channel.</li>
+    <li><strong>Pads → Chord Types</strong>: on/off toggle for pad routing. When off, pad notes fall through to keyboard handling.</li>
+    <li><strong>CC → Params</strong>: on/off toggle for CC mapping.</li>
+    <li><strong>MIDI Diagnostic Log</strong>: when on, prints every incoming MIDI event to the maiden REPL. Use to reverse-engineer your device's actual CC numbers (Arturia MCC presets vary) or to capture event streams for bug reports.</li>
+  </ul>
+
+  <h3>Keyboard notes → chord roots (face-value octave)</h3>
+  <p>External keyboard notes drive the chord-engine root row exactly like a grid R8 press. The MIDI note's <em>pitch class</em> selects the root (pc = note % 12); the MIDI note's <em>octave</em> drives the crocus <code>octave</code> param so a 25-key controller (C2..C4) spans crocus octaves 2..4 instead of folding to one octave. Velocity carries through to the chord engine.</p>
+  <p>Pressing C4 (MIDI 60) plays Cmaj at octave 4. Pressing C2 (MIDI 36) plays Cmaj at octave 2. The on-screen <code>octave</code> param visibly updates to the played octave; this is intentional — the keyboard's Oct+/Oct- buttons therefore "just work" via the implicit MIDI-octave shift.</p>
+  <p>For chord triggering: same gating as grid R8 presses. In Simple play_style (default), chord plays only while a chord-type pad (grid OR Minilab pad — see below) is held.</p>
+
+  <h3>Minilab 3 pads → chord types</h3>
+  <p>The 8 pads in bank A send notes 36..43 on channel 10 (Arturia factory). Each pad maps to one of crocus's 8 chord types — single GRID_KEY_DOWN action, no extension side effects. Hold to gate chord (same semantics as grid chord-type pads).</p>
+  <table>
+    <thead><tr><th>Pad</th><th>MIDI note</th><th>Chord type</th><th>Crocus grid cell</th></tr></thead>
+    <tbody>
+      <tr><td>21</td><td>36</td><td><strong>maj</strong> (0, 4, 7)</td><td>R2 col 2 (chord_type 2)</td></tr>
+      <tr><td>22</td><td>37</td><td><strong>min</strong> (0, 3, 7)</td><td>R2 col 1 (chord_type 1)</td></tr>
+      <tr><td>23</td><td>38</td><td><strong>dim</strong> (0, 3, 6)</td><td>R2 col 0 (chord_type 0)</td></tr>
+      <tr><td>24</td><td>39</td><td><strong>aug</strong> (0, 4, 8)</td><td>R1 col 1 (chord_type 5)</td></tr>
+      <tr><td>25</td><td>40</td><td><strong>sus4</strong> (0, 5, 7)</td><td>R2 col 3 (chord_type 3)</td></tr>
+      <tr><td>26</td><td>41</td><td><strong>sus2</strong> (0, 2, 7)</td><td>R1 col 0 (chord_type 4)</td></tr>
+      <tr><td>27</td><td>42</td><td><strong>m7b5</strong></td><td>R1 col 2 (chord_type 6)</td></tr>
+      <tr><td>28</td><td>43</td><td><strong>m#5</strong></td><td>R1 col 3 (chord_type 7)</td></tr>
+    </tbody>
+  </table>
+  <p>For 7ths, 9ths, etc.: add extensions via the grid R4/R5 extension rows OR via PARAMS &gt; Chord &gt; <code>extensions_normal</code> / <code>extensions_spicy</code>. The Minilab pads stay focused on chord-type selection only — keeping the live-jam workflow simple.</p>
+
+  <p class="note"><strong>Pads do exactly one thing — chord-type select.</strong> Toggle behaviors (arp on/off, beats run, hold mode, etc.) live on the grid and PARAMS menu, not on the Minilab pads.</p>
+
+  <h3>CC → crocus params (Minilab 3 factory)</h3>
+  <p>From the ChordLab brief at <code>reference/orchid-clones/chordlab/PROJECT_BRIEF.md</code>:</p>
+  <table>
+    <thead><tr><th>Control</th><th>CC #</th><th>Mode</th><th>Crocus target</th></tr></thead>
+    <tbody>
+      <tr><td>Mod strip</td><td>1</td><td>—</td><td><em>unmapped</em> — was <code>strum_speed</code> (broken on hardware); strum_speed moved to Encoder 4. Free for user binding.</td></tr>
+      <tr><td>Fader 1 (Bass Voicing)</td><td>14</td><td>absolute</td><td><code>bass_dial</code> (±2 octave bass offset — matches Orchid's bass voicing dial position)</td></tr>
+      <tr><td>Fader 2 (Chord Voicing)</td><td>15</td><td>absolute</td><td><code>voicing_dial</code> (chord voicing — matches Orchid's chord voicing dial position)</td></tr>
+      <tr><td>Shift</td><td>27</td><td>—</td><td><em>unmapped</em> — Shift+pad system removed 2026-05-13. Free for user binding.</td></tr>
+      <tr><td>Main encoder rotate</td><td>28</td><td>relative-binary</td><td><code>view_mode</code> ± (cycles screens)</td></tr>
+      <tr><td>Fader 3</td><td>30</td><td>curated</td><td><code>extensions_normal</code> — sweep through 8 stops (none → m7 → M7 → 6 → 9 → m7+9 → M7+9 → 6+9)</td></tr>
+      <tr><td>Fader 4</td><td>31</td><td>curated</td><td><code>extensions_spicy</code> — sweep through 8 stops (none → b9 → #9 → #11 → b13 → #9+#11 → b9+b13 → all)</td></tr>
+      <tr><td>Hold button / Sustain pedal</td><td>64</td><td>press</td><td>cycles <code>play_style</code> (Simple → Advanced → Free → wrap). Press edge only; release is ignored.</td></tr>
+      <tr><td>Encoder 1</td><td>86</td><td>absolute</td><td><code>arp_rate</code> (moved from Fader 1 — bass_dial took its place per Orchid layout)</td></tr>
+      <tr><td>Encoder 2</td><td>87</td><td>absolute</td><td><code>slop_amount</code></td></tr>
+      <tr><td>Encoder 3</td><td>89</td><td>absolute</td><td><code>perf_mode</code></td></tr>
+      <tr><td>Encoder 4</td><td>90</td><td>absolute</td><td><code>strum_speed</code> (moved from broken Mod strip; bass_mode is comfortable on norns + grid R5 cycle)</td></tr>
+      <tr><td>Encoder 5</td><td>110</td><td>—</td><td><em>unmapped</em> — free for your norns/voice param assignments</td></tr>
+      <tr><td>Encoder 6</td><td>111</td><td>—</td><td><em>unmapped</em></td></tr>
+      <tr><td>Encoder 7</td><td>116</td><td>—</td><td><em>unmapped</em></td></tr>
+      <tr><td>Encoder 8</td><td>117</td><td>—</td><td><em>unmapped</em></td></tr>
+      <tr><td>Main encoder press</td><td>118</td><td>press</td><td>CYCLE_VIEW_MODE (cycles screens)</td></tr>
+    </tbody>
+  </table>
+  <p><strong>CC modes explained:</strong></p>
+  <ul>
+    <li><strong>Absolute</strong>: CC value 0..127 → linearly scaled into the target param's full range. Fader at top = param max.</li>
+    <li><strong>Relative-binary</strong>: Arturia detent encoders. CC value 64 = no change; 65..127 = +1..+63; 1..63 = -63..-1. Sends to <code>SET_PARAM_DELTA</code>.</li>
+    <li><strong>Press</strong>: action fires on rising edge (CC value &gt; 0). Releases ignored.</li>
+    <li><strong>Threshold</strong>: binary param toggle. CC &lt; 64 → low value; CC ≥ 64 → high value. Used for sustain-pedal-style switches.</li>
+  </ul>
+
+  <h3>Live-jam philosophy</h3>
+  <p>The mapping deliberately covers the controls you'd touch <em>during</em> a performance — voicing, perf mode, strum, slop, bass, arp, hold, screen navigation, and live extension sweeps. Key/scale/transpose live in PARAMS or on dedicated screens (E2 on the Key screen for example) because those decisions are made <em>before</em> the jam, not during. Octave isn't on the encoder map either — face-value MIDI octave (the keyboard's own Oct± buttons or just playing different octaves) drives it for free.</p>
+  <p>Encoders 5..8 are explicitly left unmapped so you can bind them via norns' <strong>Settings &gt; MIDI</strong> menu to whatever nb voice / audio params your current setup needs (filter cutoff, reverb send, sub osc level, etc.) — without those bindings fighting crocus.</p>
+
+  <h3>Extension faders (Faders 3 &amp; 4)</h3>
+  <p>The two extension faders give live, between-press control over the chord's color tones. Fully down on a fader = no extensions in that bank; sliding up walks through 8 curated stops covering single extensions and common combos. Each stop is exactly 16 CC units wide.</p>
+  <p><strong>Fader 3 → normal extensions</strong> (m7, M7, 9, 13 — per <code>lib/kernel/harmony.lua</code>):</p>
+  <table>
+    <thead><tr><th>CC value</th><th>Slot</th><th>Extensions</th><th>Bitmask</th></tr></thead>
+    <tbody>
+      <tr><td>0–15</td><td>1</td><td>none</td><td>0</td></tr>
+      <tr><td>16–31</td><td>2</td><td>m7</td><td>1</td></tr>
+      <tr><td>32–47</td><td>3</td><td>M7</td><td>2</td></tr>
+      <tr><td>48–63</td><td>4</td><td>9</td><td>4</td></tr>
+      <tr><td>64–79</td><td>5</td><td>13</td><td>8</td></tr>
+      <tr><td>80–95</td><td>6</td><td>m7+9 (dom9)</td><td>5</td></tr>
+      <tr><td>96–111</td><td>7</td><td>M7+9 (Maj9)</td><td>6</td></tr>
+      <tr><td>112–127</td><td>8</td><td>m7+13 (dom13)</td><td>9</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Fader 4 → spicy extensions</strong> (b9, #9, #11, b13):</p>
+  <table>
+    <thead><tr><th>CC value</th><th>Slot</th><th>Extensions</th><th>Bitmask</th></tr></thead>
+    <tbody>
+      <tr><td>0–15</td><td>1</td><td>none</td><td>0</td></tr>
+      <tr><td>16–31</td><td>2</td><td>b9</td><td>1</td></tr>
+      <tr><td>32–47</td><td>3</td><td>#9</td><td>2</td></tr>
+      <tr><td>48–63</td><td>4</td><td>#11</td><td>4</td></tr>
+      <tr><td>64–79</td><td>5</td><td>b13</td><td>8</td></tr>
+      <tr><td>80–95</td><td>6</td><td>#9+#11 (Hendrix-ish)</td><td>6</td></tr>
+      <tr><td>96–111</td><td>7</td><td>b9+b13 (altered dom)</td><td>9</td></tr>
+      <tr><td>112–127</td><td>8</td><td>all (full altered)</td><td>15</td></tr>
+    </tbody>
+  </table>
+  <p>Both faders work together — sliding both to a non-zero stop combines normal + spicy bits on the next chord trigger. Combos beyond the curated stops (e.g. m7+M7) require setting bits manually via the grid R4/R5 extension pads or PARAMS &gt; Chord.</p>
+  <p><strong>On-screen preview</strong>: as you move either fader, the chord-name display on the Home screen updates live to show the chord name with the new extensions (e.g. "C" → "C9" → "C9♭13"). The currently-sounding chord doesn't retrigger — you're previewing the next press. Trigger a chord (chord-type pad held + root key) to hear the new color.</p>
+
+  <h3>Unmapped / awaiting your CC capture</h3>
+  <p>Minilab 3 buttons whose CC depends on your Arturia MCC config (default may vary):</p>
+  <ul>
+    <li><strong>Octave +/-</strong>: the keyboard's built-in Oct+ / Oct- buttons typically SHIFT the keyboard's transmitted MIDI notes rather than sending a CC. Combined with crocus's face-value MIDI octave, this means Oct+ / Oct- already work — pressing Oct+ raises the keyboard's output by an octave, and crocus's <code>octave</code> param follows automatically. If your MCC config sends Oct buttons as CCs instead, enable Diagnostic Log to capture them and wire explicitly.</li>
+    <li><strong>Hold</strong>: TBD. Default behavior in Minilab 3 factory varies. Surface via Diagnostic Log; a natural target is cycling <code>play_style</code> (Simple → Advanced → Free).</li>
+    <li><strong>Transport buttons</strong>: Play / Stop / Record — depend on MCC. Use diagnostic capture, then I can wire to e.g. <code>beats_running</code>, RESET, Reset-to-defaults.</li>
+  </ul>
+
+  <h3>Quick start with the Minilab</h3>
+  <ol>
+    <li>Plug in. <kbd>PARAMS &gt; MIDI Input &gt; MIDI In Device</kbd>: pick the Minilab vport.</li>
+    <li>Hold pad 21 (maj). Play a note on the keyboard. Chord fires — C4 = Cmaj at octave 4, C2 = Cmaj at octave 2.</li>
+    <li>Release the pad. Chord stops.</li>
+    <li>Sweep <strong>Fader 1</strong> for bass voicing, <strong>Fader 2</strong> for chord voicing.</li>
+    <li>Sweep <strong>Faders 3 &amp; 4</strong> through their 8 curated extension stops; the chord-name display previews the next press live.</li>
+    <li>Turn Encoder 3 to cycle perf modes; Encoder 4 sets strum speed; Encoder 1 sets arp rate.</li>
+  </ol>
+  <p>Grid optional from here.</p>
+</section>
+
+<!-- ── 14. QUICK-KEY + RESET ── -->
+<section id="sec-quickkey">
+  <h2><span class="num">14</span>Quick-Key &amp; Reset gestures</h2>
+
+  <h3>Quick-Key Select — change key in one gesture</h3>
+  <ol>
+    <li>K2-long on the Home or Key screen — the OLED prompts "Pick key."</li>
+    <li>Tap a root pad. Hold the <em>Min</em> chord-type pad while tapping if you want the key to be Minor.</li>
+    <li>Done. <code>key_root_pc</code>, <code>key_quality</code>, and <code>key_mode = ON</code> are written. The current scale type is preserved across the change.</li>
+  </ol>
+  <p>If no pad is tapped within <em>modal_auto_dismiss_sec</em> (default 3 s), Quick-Key exits without changes.</p>
+  <div class="note">
+    <strong>Doesn't disturb a held chord.</strong> If you're holding two root pads in Strict mode and you Quick-Key with a third root, the third tap is consumed by Quick-Key — it doesn't add to the stack or fire a chord. The held pads keep sounding.
+  </div>
+
+  <h3>Reset to defaults</h3>
+  <p>Two ways to start over:</p>
+  <ol>
+    <li><strong>Pair-hold the bass dial cells</strong> (row 3, columns 10 + 11) for ≥ 2 seconds.</li>
+    <li><strong>Options screen → "Reset to defaults" → K2 to confirm.</strong></li>
+  </ol>
+  <p>Resets every crocus param to its default. PSET files on disk are not touched.</p>
+</section>
+
+<!-- ── 15. MIRRORS / DIVERGES ── -->
+<section id="sec-mirror-diverge">
+  <h2><span class="num">15</span>Mirrors &amp; diverges from Orchid</h2>
+  <p>One-screen comparison of where crocus follows the Orchid spec and where it walks its own road.</p>
+
+  <table>
+    <thead><tr><th>Area</th><th>Status</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Chord engine (build, name, resolution)</td><td>✅ mirrors</td><td>Same intervals, same naming, same Add Note vs Play Chord behavior.</td></tr>
+      <tr><td>Eight chord types</td><td>↺ partial mirror</td><td>4 normals (dim/min/maj/sus4) match. 4 spicy (aug/m7♭5/m♯5/sus2) replace Orchid's two-button "Secret Chords" gesture.</td></tr>
+      <tr><td>Eight extensions</td><td>↺ partial mirror</td><td>Normal bank matches. Spicy swaps natural-11 for ♯9 so the Hendrix chord is reachable.</td></tr>
+      <tr><td>Voicing engine</td><td>✅ mirrors</td><td>Verified note-for-note against Orchid Visualizer table (with one octave fix in Root inversion). Crocus algorithm available as alternative.</td></tr>
+      <tr><td>Bass engine + 4 modes</td><td>✅ mirrors</td><td>Chords Only, Unison, Single Notes, Solo all match.</td></tr>
+      <tr><td>7 perf modes (Strum, Strum 2 Oct, Slop, Arp, Arp 2 Oct, Harp, Pattern)</td><td>✅ mirrors</td><td>All present. Quantization for Strum/Slop/Harp added per spec §17.</td></tr>
+      <tr><td>Modal scales (Lydian, Dorian, Phrygian, etc.)</td><td>✅ mirrors</td><td>10 modal flavors in the standard families.</td></tr>
+      <tr><td>Pentatonic Major, Pentatonic Minor, Blues</td><td>+ diverges</td><td>Crocus addition — common pop/rock/jazz scales not in Orchid spec.</td></tr>
+      <tr><td>Quick-Key gesture</td><td>✅ mirrors</td><td>Behavior matches; reachable via K2-long.</td></tr>
+      <tr><td>Three play styles (Simple, Advanced, Free)</td><td>✅ mirrors</td><td>Same semantics.</td></tr>
+      <tr><td>BPM, time signature, drum patterns</td><td>↺ partial mirror</td><td>BPM 40–240, 4/4 + 3/4 + 6/8 supported. 8 generic patterns ship vs Orchid's 12 branded.</td></tr>
+      <tr><td>Tap tempo</td><td>✅ mirrors</td><td>Rolling 4-tap window.</td></tr>
+      <tr><td>FX (Reverb, Delay, Compressor)</td><td>↺ partial mirror</td><td>Three sends present. Bitcrush / Chorus / Filter / Drum-FX submenu not implemented.</td></tr>
+      <tr><td>MIDI clock + transport out</td><td>✅ mirrors</td><td>24 PPQN + Start/Stop. Toggle-off by default.</td></tr>
+      <tr><td>Per-channel MIDI note out (chord / bass / perf)</td><td>✅ mirrors</td><td>Routed through nb voice picks — set each voice to a different "midi N" entry.</td></tr>
+      <tr><td>Sound presets / "User Sounds"</td><td>− diverges</td><td>Replaced by norns PSETs, which save the entire param state, not just the synth patch. No browse-by-name dial.</td></tr>
+      <tr><td>Secret Chords matrix</td><td>− diverges</td><td>Not implemented. 4 of 6 sounds reachable as first-class spicy pads. Min+Sus → Cm-add4 and Maj+Dim+6 → C♭6 are unreachable.</td></tr>
+      <tr><td>Loop Mode</td><td>− diverges</td><td>Not implemented. Use a tape recorder or external sequencer.</td></tr>
+      <tr><td>Onboard speakers / battery / Auto Power Off</td><td>n/a</td><td>norns hardware concerns; manage via norns own UI.</td></tr>
+      <tr><td>Metronome click</td><td>− diverges</td><td>Not implemented separately from the drum pattern.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  crocus · v2.x · a clean-room reimplementation of Telepathic Instruments Orchid for the monome norns. Spec: <code>reference/orchid-clones/orchid-spec.md</code>. Manual last revised 2026-05-13.
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>crocus · docs</title>
+<style>
+  :root {
+    --bg:    #0d0e12;
+    --bg-2:  #16181f;
+    --panel: #1d212a;
+    --ink:   #ece9dc;
+    --ink-2: #c8c5b8;
+    --muted: #8e8d85;
+    --rule:  #2a2d36;
+    --accent:#34d399;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font: 17px/1.55 -apple-system, "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .wrap { max-width: 520px; padding: 32px 22px; width: 100%; }
+  h1 { margin: 0; font-size: 38px; font-weight: 700; letter-spacing: -0.02em; }
+  h1 .dot { color: var(--accent); }
+  .sub {
+    color: var(--muted); font-size: 13px; margin-top: 6px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .pitch {
+    color: var(--ink-2);
+    margin: 18px 0 28px;
+  }
+  .links {
+    display: grid;
+    gap: 12px;
+  }
+  a.link {
+    display: block;
+    padding: 18px 20px;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  a.link:hover, a.link:focus {
+    border-color: var(--accent);
+    background: var(--bg-2);
+  }
+  a.link .name {
+    font-size: 18px; font-weight: 700;
+  }
+  a.link .desc {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  footer {
+    margin-top: 36px;
+    color: var(--muted);
+    font-size: 12px;
+    font-family: ui-monospace, monospace;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>crocus<span class="dot">.</span></h1>
+  <div class="sub">a chord instrument for monome norns</div>
+  <p class="pitch">
+    Two documents. Tap to read.
+  </p>
+  <div class="links">
+    <a class="link" href="manual.html">
+      <div class="name">Manual</div>
+      <div class="desc">Full operating manual — playing chords, scales, voicing, performance modes, MIDI, screens, Mirrors &amp; Diverges from Orchid.</div>
+    </a>
+    <a class="link" href="verify.html">
+      <div class="name">Hardware verification</div>
+      <div class="desc">5-step checklist (V1–V5) to run on the actual norns + grid + Minilab. Confirms the recent batch ships clean.</div>
+    </a>
+  </div>
+  <footer>
+    crocus · clean-room reimplementation of Telepathic Instruments Orchid
+  </footer>
+</div>
+</body>
+</html>

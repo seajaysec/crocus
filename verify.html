@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>crocus · hardware verification checklist</title>
+<style>
+  :root {
+    --bg:        #0d0e12;
+    --bg-2:      #16181f;
+    --panel:     #1d212a;
+    --ink:       #ece9dc;
+    --ink-2:     #c8c5b8;
+    --muted:     #8e8d85;
+    --rule:      #2a2d36;
+    --link:      #93c5fd;
+    --accent:    #34d399;
+    --warn:      #f59e0b;
+    --bad:       #f87171;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font: 17px/1.55 -apple-system, "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 22px 80px; }
+  h1 { margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.02em; }
+  h1 .dot { color: var(--accent); }
+  .sub {
+    color: var(--muted); font-size: 13px; margin-top: 6px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .pitch {
+    margin: 18px 0 6px; color: var(--ink-2); font-size: 16px;
+  }
+  .meta {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    margin: 22px 0; padding: 14px 16px;
+    background: var(--bg-2);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    font-size: 13px;
+    font-family: ui-monospace, monospace;
+    color: var(--ink-2);
+  }
+  .meta strong { color: var(--ink); }
+
+  section { margin-top: 38px; }
+  section > h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--muted);
+    font-weight: 700;
+    margin: 0 0 16px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 10px;
+  }
+  section > h2 .num {
+    display: inline-block;
+    width: 28px;
+    color: var(--ink); font-family: ui-monospace, monospace; font-weight: 700;
+  }
+  section > h3 {
+    font-size: 19px; font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 6px;
+  }
+  section p { color: var(--ink-2); margin: 8px 0; }
+  section p strong { color: var(--ink); }
+
+  /* Test step (a check item) */
+  .step {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 14px 0;
+  }
+  .step h4 {
+    margin: 0 0 8px;
+    font-size: 16px; font-weight: 700;
+    color: var(--ink);
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .step h4 .id {
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--accent);
+    background: rgba(52, 211, 153, 0.12);
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+  .step ol, .step ul { color: var(--ink-2); padding-left: 22px; margin: 8px 0; }
+  .step li { margin: 4px 0; }
+  .step .expect {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--bg-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .step .expect strong { color: var(--accent); }
+  .step .fail {
+    margin-top: 8px;
+    padding: 10px 12px;
+    background: var(--bg-2);
+    border-left: 3px solid var(--bad);
+    border-radius: 4px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .step .fail strong { color: var(--bad); }
+
+  kbd, .kbd {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    background: var(--bg-2); border: 1px solid var(--rule);
+    padding: 2px 7px; border-radius: 4px; font-size: 13px; color: var(--ink);
+  }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    background: var(--bg-2); padding: 1px 5px; border-radius: 3px;
+    font-size: 13px; color: var(--ink);
+  }
+  .toc {
+    margin-top: 18px;
+    background: var(--bg-2);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+  .toc h4 {
+    margin: 0 0 8px;
+    font: 700 11px/1 ui-monospace, monospace;
+    text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted);
+  }
+  .toc ol { margin: 0; padding-left: 22px; color: var(--ink-2); }
+  .toc ol li { margin: 4px 0; }
+  .toc a { color: var(--link); text-decoration: none; }
+
+  .legend {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    margin: 8px 0 14px; font-size: 12px; color: var(--muted);
+    font-family: ui-monospace, monospace;
+  }
+  .legend .pre {
+    color: var(--accent); background: rgba(52, 211, 153, 0.12);
+    padding: 2px 8px; border-radius: 4px;
+  }
+  footer {
+    margin-top: 60px; padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    color: var(--muted); font-size: 12px; text-align: center;
+    font-family: ui-monospace, monospace;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>crocus<span class="dot">.</span> verify</h1>
+<div class="sub">hardware verification checklist · run on the actual norns + grid + Minilab</div>
+
+<p class="pitch">
+  A short, hand-runnable checklist for confirming the recent batch
+  ships clean on real hardware. Each step has a setup, an action,
+  and a clear pass/fail expectation.
+</p>
+
+<div class="meta">
+  <span><strong>Time</strong>: ~10 minutes</span>
+  <span><strong>You need</strong>: norns + grid (+ Minilab 3 for V3)</span>
+  <span><strong>Updated</strong>: 2026-05-13</span>
+</div>
+
+<div class="legend">
+  <span class="pre">V1</span>
+  <span class="pre">V2</span>
+  <span class="pre">V3</span>
+  <span class="pre">V4</span>
+  <span class="pre">V5</span>
+</div>
+
+<div class="toc">
+  <h4>checklist</h4>
+  <ol>
+    <li><a href="#v1">V1 — Scale selection actually filters chord input</a></li>
+    <li><a href="#v2">V2 — Bass-mode round-trip restores the chord</a></li>
+    <li><a href="#v3">V3 — Hold button cycles play_style</a></li>
+    <li><a href="#v4">V4 — C7 spec dev: Free play_style ignores chord-type pads</a></li>
+    <li><a href="#v5">V5 — Smoke pass: a quick song</a></li>
+  </ol>
+</div>
+
+<!-- ── V1 ── -->
+<section id="v1">
+  <h2><span class="num">V1</span>Scale selection</h2>
+  <p>Confirms the scale-discoverability fix from commit <code>26b2911</code>: editing any scale param auto-enables Key Mode so the snap actually changes what you hear.</p>
+
+  <div class="step">
+    <h4><span class="id">V1.a</span> Off-key root sounds wrong before, snapped after</h4>
+    <ol>
+      <li>From a fresh script load (or after Reset to defaults), grid: hold <em>maj</em> (R2C3) and tap <strong>C#</strong> on row 8 (the cell just right of C). You hear a <strong>literal C#maj</strong> chord.</li>
+      <li>Now navigate to the Options screen (E1 cycles to it). Scroll to <em>scale_mode</em> with E2; turn E3 once to <em>Lydian</em> (or any non-Natural mode).</li>
+      <li>Look at <em>key_mode</em> in Options — it should now read <strong>ON</strong> automatically.</li>
+      <li>Hold <em>maj</em> + tap C# again.</li>
+    </ol>
+    <p class="expect"><strong>Pass:</strong> the second C# press snaps to a chord built from C major scale tones — sounds noticeably different from the literal C#maj. Top-left of the Home screen shows <em>C maj lyd</em>.</p>
+    <p class="fail"><strong>Fail:</strong> chord still sounds identical, or <em>key_mode</em> didn't auto-flip. Capture the maiden REPL output and report.</p>
+  </div>
+
+  <div class="step">
+    <h4><span class="id">V1.b</span> Pentatonic + Blues are reachable</h4>
+    <ol>
+      <li>Options screen → <em>key_quality</em>: Major. Then <em>scale_mode</em>: turn E3 four times → reads <strong>Pentatonic</strong>. Top-left of Home screen shows <em>C maj pen</em>.</li>
+      <li>Now <em>key_quality</em>: Minor. <em>scale_mode</em>: turn until you reach <strong>Pentatonic</strong> (mode 6) and <strong>Blues</strong> (mode 7). Top-left shows <em>C min pen</em> / <em>C min blu</em>.</li>
+    </ol>
+    <p class="expect"><strong>Pass:</strong> both Pentatonic variants and Blues label correctly and are dial-reachable.</p>
+  </div>
+</section>
+
+<!-- ── V2 ── -->
+<section id="v2">
+  <h2><span class="num">V2</span>Bass-mode round-trip</h2>
+  <p>Confirms the fix in commit <code>69cdfe2</code>: switching out of Solo bass mode restores the chord notes (was stuck at "bass-only forever" before).</p>
+
+  <div class="step">
+    <h4><span class="id">V2.a</span> Solo → Chords Only restores the chord</h4>
+    <ol>
+      <li>Hold <em>maj</em> + tap <strong>C</strong> on row 8 — you hear Cmaj plus a low C bass.</li>
+      <li>Keep both pads pressed. Navigate to the Bass screen (E1) and turn E2 to <strong>Solo</strong>. Chord drops out; only the bass note remains.</li>
+      <li>Turn E2 back to <strong>Chords Only</strong>.</li>
+    </ol>
+    <p class="expect"><strong>Pass:</strong> the chord notes return, audible alongside the bass. Switching to Unison or Single Notes also restores them.</p>
+    <p class="fail"><strong>Fail (pre-fix behavior):</strong> only the bass keeps sounding; chord stays silent until you re-press the root.</p>
+  </div>
+
+  <div class="step">
+    <h4><span class="id">V2.b</span> Bass dial sweep is audible</h4>
+    <ol>
+      <li>Hold <em>maj</em> + <strong>C</strong>.</li>
+      <li>On the Bass screen, turn E3 (bass dial) from −2 through +2.</li>
+    </ol>
+    <p class="expect"><strong>Pass:</strong> bass note octave shifts up and down audibly. Above +1 you may hit the chord-overlap range; that's normal.</p>
+    <p class="note">If you can't hear bass at all, check that <em>bass voice</em> in PARAMS is set to a different nb voice than the chord (or to "share with chord"), and that <em>bass_enabled</em> is on (K2 on the Bass screen).</p>
+  </div>
+</section>
+
+<!-- ── V3 ── -->
+<section id="v3">
+  <h2><span class="num">V3</span>Minilab Hold button → play_style</h2>
+  <p>NEW this batch: the Hold button on the Minilab 3 (which sends MIDI CC 64) cycles <em>play_style</em> Simple → Advanced → Free → wrap on each press. Sustain pedals plugged into the Minilab share CC 64 and behave the same.</p>
+
+  <div class="step">
+    <h4><span class="id">V3.a</span> Hold button cycles play_style</h4>
+    <ol>
+      <li>Connect the Minilab 3 to the norns. Confirm in <kbd>PARAMS &gt; MIDI Input &gt; MIDI In Device</kbd> that the Minilab vport is selected.</li>
+      <li>Open the Options screen. Scroll to <em>play_style</em> at the top — it should read <strong>Simple</strong>.</li>
+      <li>Press the Minilab's <strong>Hold</strong> button once. Watch the Options screen.</li>
+    </ol>
+    <p class="expect"><strong>Pass:</strong> on each Hold press, <em>play_style</em> advances Simple → Advanced → Free → Simple. Releasing Hold does NOT cycle (press-edge only).</p>
+  </div>
+
+  <div class="step">
+    <h4><span class="id">V3.b</span> Free style on the Minilab keyboard</h4>
+    <ol>
+      <li>Press Hold twice so play_style is <strong>Free</strong>.</li>
+      <li>Play single notes on the Minilab keyboard.</li>
+    </ol>
+    <p class="expect"><strong>Pass:</strong> single notes play (no chord engine, no bass). Holding a Minilab pad (chord type) and pressing keys still produces single notes — chord type is ignored in Free.</p>
+  </div>
+</section>
+
+<!-- ── V4 ── -->
+<section id="v4">
+  <h2><span class="num">V4</span>C7 — Free + chord-type alone is silent</h2>
+  <p>Spec deviation that appeared in early triage; verified clean in code on 2026-05-13. This step confirms the live behavior matches the spec: in Free play_style, pressing only a chord-type pad (no root) must NOT trigger the chord engine.</p>
+
+  <div class="step">
+    <h4><span class="id">V4.a</span> Chord-type pad alone in Free mode is silent</h4>
+    <ol>
+      <li>Set play_style to <strong>Free</strong> (Options → play_style, OR press Minilab Hold twice).</li>
+      <li>Make sure no roots are held.</li>
+      <li>Press and hold the <em>maj</em> chord-type pad (R2C3) on the grid for 2–3 seconds. Don't touch row 8.</li>
+    </ol>
+    <p class="expect"><strong>Pass:</strong> total silence. No chord, no bass, nothing.</p>
+    <p class="fail"><strong>Fail (would be C7 violation):</strong> a chord rings out from the chord-type press alone. Capture maiden REPL output and report.</p>
+  </div>
+</section>
+
+<!-- ── V5 ── -->
+<section id="v5">
+  <h2><span class="num">V5</span>Smoke pass — a quick song</h2>
+  <p>Two-minute end-to-end sanity check covering chord engine, perf modes, scales, beats, FX. If this works, you're shipping.</p>
+
+  <div class="step">
+    <h4><span class="id">V5.a</span> The everything pass</h4>
+    <ol>
+      <li><strong>Load</strong> the script (it loads with bass already enabled and a polyphonic voice picked).</li>
+      <li><strong>Play a I IV V i progression in C minor</strong> — hold <em>min</em>, tap C; hold <em>min</em>, tap F (R8 col 9); hold <em>maj</em>, tap G (R8 col 11); hold <em>min</em>, tap C again.</li>
+      <li><strong>Add an extension</strong> — while holding the last C min, tap m7 on R4. Hear the new note added.</li>
+      <li><strong>Switch perf mode</strong> — E1 to Perform; E2 to Strum. Hold a chord and hear the cascade.</li>
+      <li><strong>Start beats</strong> — top-right cell of grid R1, OR K2 on the BPM screen. Drum pattern starts in time.</li>
+      <li><strong>Apply FX</strong> — PARAMS &gt; crocus &gt; Audio &gt; reverb_send: turn up. Hear the chord wet.</li>
+      <li><strong>Quick-Key to G major</strong> — K2-long on the Home screen → tap G on row 8 (without holding Min). Top-left should now read <em>G maj</em>; subsequent root presses snap to G major.</li>
+    </ol>
+    <p class="expect"><strong>Pass:</strong> all seven steps work without restarting the script. No stuck notes after release.</p>
+  </div>
+
+  <div class="step">
+    <h4><span class="id">V5.b</span> No stuck notes</h4>
+    <p>After the V5.a sequence, lift everything from the grid and the Minilab. Wait 3 seconds.</p>
+    <p class="expect"><strong>Pass:</strong> the chord, bass, perf cascade, and any arp all stop within 1 second of the last release. The drum pattern keeps running until you stop it (that's correct).</p>
+    <p class="fail"><strong>Fail:</strong> any tone keeps ringing. Note which voice (chord / bass / perf) and report.</p>
+  </div>
+</section>
+
+<footer>
+  crocus · verification checklist · 2026-05-13 · run from the actual hardware.
+</footer>
+
+</div>
+</body>
+</html>
